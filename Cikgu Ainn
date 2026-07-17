@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="ms" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI MathQuest Daily - Portal Matematik 4M1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts & Font Glacial Indifference (Geometrical Minimalist Style) -->
+    <link href="https://fonts.cdnfonts.com/css/glacial-indifference" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Glacial Indifference', 'sans-serif'],
+                        display: ['Glacial Indifference', 'sans-serif'],
+                    },
+                    colors: {
+                        pastelBg: '#f5f7fa',
+                        pastelPurple: '#e8e3f5',
+                        pastelBlue: '#e2edfd',
+                        brandPurple: '#6366f1',
+                        brandGold: '#f59e0b',
+                        glassBg: 'rgba(255, 255, 255, 0.9)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Glacial Indifference', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            background-image: radial-gradient(circle at top right, rgba(224, 219, 236, 0.4), transparent 45%),
+                              radial-gradient(circle at bottom left, rgba(219, 234, 254, 0.45), transparent 45%);
+            background-attachment: fixed;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px -4px rgba(148, 163, 184, 0.1);
+        }
+        .gold-border {
+            border: 1.5px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        /* Animasi Berkelip Amaran Selama Tepat 2 Saat (4 ulangan x 0.5s = 2 saat) */
+        @keyframes softBlink {
+            0%, 100% { 
+                background-color: rgba(254, 226, 226, 0.95); 
+                border-color: rgba(239, 68, 68, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                background-color: rgba(254, 226, 226, 0.4); 
+                border-color: rgba(239, 68, 68, 0.15);
+                transform: scale(0.99);
+            }
+        }
+        .warning-blink-2s {
+            animation: softBlink 0.5s ease-in-out 4;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER PORTAL -->
+    <header class="glass-panel sticky top-0 z-40 border-b border-slate-200/80 px-4 py-3.5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="paparHalamanUtama()">
+                <div class="p-2.5 bg-gradient-to-tr from-indigo-400 to-purple-400 rounded-xl shadow-sm">
+                    <i class="ph ph-sparkle text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg md:text-xl tracking-tight text-slate-800">
+                        AI MathQuest Daily
+                    </h1>
+                    <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Matematik Tingkatan 4 • Kelas 4M1</p>
+                </div>
+            </div>
+            
+            <div id="nav-user-info" class="flex items-center space-x-3 hidden">
+                <span id="nav-user-badge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-550/10 text-amber-700 border border-amber-500/20">
+                    <i class="ph ph-crown mr-1.5 text-sm"></i> <span id="nav-points-val">0</span> Mata
+                </span>
+                <div class="text-right hidden sm:block">
+                    <p id="nav-user-name" class="text-xs font-bold text-slate-700">-</p>
+                    <p id="nav-user-role" class="text-[10px] text-indigo-500 font-semibold">-</p>
+                </div>
+                <button onclick="logKeluarSesi()" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-500 border border-slate-200 transition duration-200">
+                    <i class="ph ph-sign-out text-sm"></i>
+                    <span class="text-xs font-bold">Keluar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KANDUNGAN UTAMA (PASTEL) -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:py-8">
+
+        <!-- HALAMAN UTAMA: PORTAL PILIHAN LOG MASUK -->
+        <section id="halaman-log-masuk" class="max-w-md mx-auto my-6 md:my-12">
+            <div class="text-center mb-8">
+                <span class="px-3 py-1 bg-indigo-50 text-indigo-600 border border-indigo-100 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Sesi Pembelajaran Interaktif KSSM
+                </span>
+                <h2 class="font-display font-bold text-3xl text-slate-800 mt-3">Sila Pilih Portal</h2>
+                <p class="text-slate-500 text-xs mt-2">Sila log masuk menggunakan nama penuh anda atau akaun Cikgu Ainn.</p>
+            </div>
+
+            <!-- Pemilih Tab Log Masuk -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-200/60 rounded-2xl border border-slate-300/40 mb-6">
+                <button onclick="tukarTabLogin('murid')" id="tab-btn-murid" class="py-2.5 rounded-xl text-xs font-bold transition duration-200 bg-white text-indigo-650 shadow-sm">
+                    <i class="ph ph-student mr-1.5 text-base align-middle"></i>Log Masuk Murid
+                </button>
+                <button onclick="tukarTabLogin('guru')" id="tab-btn-guru" class="py-2.5 rounded-xl text-xs font-bold transition duration-200 text-slate-600 hover:text-slate-800">
+                    <i class="ph ph-chalkboard-teacher mr-1.5 text-base align-middle"></i>Cikgu Ainn
+                </button>
+            </div>
+
+            <!-- BORANG MASUK MURID (BEBAS CADANGAN - MAHU TAIP SENDIRI) -->
+            <div id="borang-login-murid" class="glass-panel rounded-3xl p-6 md:p-8 shadow-md relative overflow-hidden">
+                <h3 class="text-base font-bold text-slate-800 mb-5 flex items-center">
+                    <span class="w-2 h-5 bg-indigo-400 rounded-full mr-2.5"></span>
+                    Portal Murid Kelas 4M1
+                </h3>
+                
+                <form onsubmit="prosesMasukMurid(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Taip Nama Penuh Anda:</label>
+                        <input type="text" id="murid-nama-input" required placeholder="Taip nama penuh anda (HURUF BESAR)" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-850 focus:outline-none focus:border-indigo-400 uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Kelas:</label>
+                        <select id="murid-kelas" disabled class="w-full bg-slate-100/80 border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-500 cursor-not-allowed">
+                            <option value="4M1" selected>4M1 (Tingkatan 4)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-indigo-400 to-purple-400 hover:from-indigo-500 hover:to-purple-500 rounded-xl font-bold text-xs text-white shadow-sm transition transform hover:-translate-y-0.5">
+                        Masuk Dashboard <i class="ph ph-arrow-right ml-1 align-middle"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- BORANG MASUK GURU (SULIT) -->
+            <div id="borang-login-guru" class="glass-panel rounded-3xl p-6 md:p-8 shadow-md hidden relative overflow-hidden">
+                <h3 class="text-base font-bold text-slate-800 mb-5 flex items-center">
+                    <span class="w-2 h-5 bg-purple-400 rounded-full mr-2.5"></span>
+                    Portal Cikgu Ainn
+                </h3>
+                
+                <form onsubmit="prosesMasukGuru(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">E-mel DELIMa Guru:</label>
+                        <input type="email" id="guru-emel" required placeholder="g-xxxxxxxx@moe-dl.edu.my" 
+                               class="w-full bg-white border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-purple-400">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Kata Laluan:</label>
+                        <input type="password" id="guru-katalaluan" required placeholder="••••••••" 
+                               class="w-full bg-white border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-purple-400">
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-purple-400 to-indigo-400 hover:from-purple-500 hover:to-indigo-500 rounded-xl font-bold text-xs text-white shadow-sm transition transform hover:-translate-y-0.5">
+                        Verifikasi Guru <i class="ph ph-shield-check ml-1.5 align-middle"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- KOTAK AMARAN UTAMA (BLINK 2 SAAT PADA DASHBOARD MURID) -->
+        <div id="kotak-amaran-utama" class="max-w-7xl mx-auto mb-6 hidden">
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-4 md:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+                <div class="flex items-center space-x-3.5">
+                    <div class="p-3 bg-red-100 text-red-600 rounded-xl">
+                        <i class="ph ph-warning-octagon text-2xl animate-pulse"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-red-800 text-sm">AMARAN: REKOD TIDAK AKTIF</h4>
+                        <p class="text-xs text-red-600 mt-1 max-w-2xl">
+                            Anda dikesan tidak menjawab soalan Matematik selama <span class="font-bold text-amber-600">3 hari berturut-turut</span>. Sila lengkapkan tugasan yang tertunggak di bawah untuk memulihkan rantaian hari aktif anda.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD MURID -->
+        <section id="dashboard-murid" class="space-y-6 hidden">
+            <!-- Kad Metrik Murid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-panel rounded-2xl p-4 flex items-center space-x-3.5">
+                    <div class="p-2.5 bg-indigo-50 text-indigo-550 rounded-xl">
+                        <i class="ph ph-star text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Mata Pengumpulan</p>
+                        <p id="student-points" class="font-display font-bold text-lg text-slate-800">0 Mata</p>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 flex items-center space-x-3.5">
+                    <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
+                        <i class="ph ph-fire text-2xl animate-bounce"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Rantaian Aktif</p>
+                        <p id="student-streak" class="font-display font-bold text-lg text-slate-800">0 Hari</p>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 flex items-center space-x-3.5">
+                    <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
+                        <i class="ph ph-medal text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Lencana</p>
+                        <p id="student-badges-count" class="font-display font-bold text-lg text-slate-800">0 Diperoleh</p>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 flex items-center space-x-3.5">
+                    <div class="p-2.5 bg-purple-50 text-purple-600 rounded-xl">
+                        <i class="ph ph-calendar text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Tarikh Semasa</p>
+                        <p id="student-current-date" class="font-display font-bold text-xs text-slate-700">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Susunan Pembelajaran & AI Sembang -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- PANEL TUGASAN HARIAN -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass-panel rounded-3xl p-6 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 px-4 py-1.5 rounded-bl-xl text-[10px] font-bold shadow-sm" id="soalan-status-badge">
+                            Belum Jawab
+                        </div>
+                        
+                        <div class="flex items-center space-x-2 mb-4">
+                            <span id="soalan-topik-tag" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-100">
+                                TOPIK 8
+                            </span>
+                            <span id="soalan-kesukaran-tag" class="px-2.5 py-1 rounded-lg text-[10px] font-bold">
+                                SEDERHANA
+                            </span>
+                        </div>
+
+                        <h3 id="soalan-tajuk" class="font-display font-bold text-lg md:text-xl text-slate-800">-</h3>
+                        <p class="text-[10px] text-slate-400 mt-1">Tarikh Tutup Tugasan: <span id="soalan-tarikh-tutup" class="text-slate-600 font-medium">-</span></p>
+
+                        <!-- Gambar Rajah Lampiran Guru (Jika Ada) -->
+                        <div id="wrapper-gambar-soalan" class="mt-4 hidden">
+                            <img id="gambar-soalan-paparan" src="" alt="Lampiran Soalan Guru" class="max-h-64 object-contain rounded-xl border border-slate-200 bg-white p-2 mx-auto shadow-sm">
+                        </div>
+
+                        <div class="p-4 bg-slate-50/50 rounded-2xl border border-slate-100/80 mt-4">
+                            <p id="soalan-teks" class="text-slate-650 text-xs md:text-sm whitespace-pre-line leading-relaxed">-</p>
+                        </div>
+
+                        <!-- Borang Memasukkan Jawapan Murid -->
+                        <div id="borang-jawapan-murid-kontena" class="mt-6 space-y-4">
+                            <!-- Penjejak Had Kesalahan Visual -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs">
+                                    <span class="text-slate-550 font-bold uppercase tracking-wider text-[9px]">Status Kesalahan:</span>
+                                    <span id="label-kesalahan-count" class="font-display font-bold text-xs text-slate-800">0 / 5</span>
+                                </div>
+                                <div id="status-peluang-badge" class="flex items-center justify-center p-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 text-xs font-bold">
+                                    <i class="ph ph-check-circle mr-1.5 text-base"></i> Peluang Masih Ada
+                                </div>
+                            </div>
+
+                            <!-- Amaran Keras Denda Ulangan Wajib (6+ Kesalahan) -->
+                            <div id="amaran-ulangan-wajib" class="hidden p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl text-xs flex items-start space-x-3 shadow-xs">
+                                <i class="ph ph-warning-octagon text-2xl text-rose-500 animate-pulse flex-shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h5 class="font-bold uppercase tracking-wider text-[10px]">DENDA ULANGAN WAJIB DIAKTIFKAN</h5>
+                                    <p class="text-rose-650 mt-1 leading-normal">
+                                        Anda dikesan melakukan <strong>6 kali kesalahan atau lebih</strong> bagi soalan ini! Sebagai denda ketetapan penguasaan (Mastery), anda diwajibkan untuk terus mengulang dan mencuba soalan yang sama ini sehingga soalan seterusnya diterbitkan oleh guru.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Jawapan Akhir & Langkah Pengiraan (Teks):</label>
+                                <textarea id="murid-jawapan-teks" rows="4" placeholder="Sila masukkan pengiraan ringkas atau jawapan akhir anda di sini..." 
+                                          class="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-indigo-400 transition duration-200 shadow-sm"></textarea>
+                            </div>
+
+                            <!-- Lampiran Gambar Jawapan Murid -->
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Unggah Gambar Langkah Kerja (Bonus +5 Mata):</label>
+                                <div class="flex flex-col sm:flex-row items-center gap-4">
+                                    <label class="w-full sm:w-auto flex items-center justify-center space-x-2 px-4 py-3 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 rounded-xl border border-slate-200 cursor-pointer transition shadow-sm">
+                                        <i class="ph ph-camera text-base"></i>
+                                        <span class="text-xs font-bold">Pilih / Tangkap Gambar</span>
+                                        <input type="file" id="murid-file-lampiran" accept="image/*" onchange="prosesPratontonJawapan(this)" class="hidden">
+                                    </label>
+                                    <span class="text-[10px] text-slate-400" id="nama-fail-terpilih">Format disokong: PNG, JPG, GIF (Maksimum 2MB)</span>
+                                </div>
+                                <div id="pratonton-gambar-jawapan-wrapper" class="mt-3 hidden">
+                                    <p class="text-[10px] text-slate-400 mb-1">Pratonton Gambar Anda:</p>
+                                    <div class="relative inline-block">
+                                        <img id="pratonton-gambar-jawapan" src="" class="max-h-36 rounded-lg border border-indigo-200">
+                                        <button type="button" onclick="buangGambarJawapan()" class="absolute -top-1.5 -right-1.5 p-1 bg-red-500 hover:bg-red-600 rounded-full text-white shadow transition">
+                                            <i class="ph ph-x text-[10px]"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="hantarJawapanMurid()" class="w-full py-3.5 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-500 hover:to-teal-500 rounded-xl font-bold text-xs text-white shadow-sm transition transform hover:-translate-y-0.5">
+                                <i class="ph ph-paper-plane mr-1.5 align-middle"></i> Hantar Jawapan Rasmi
+                            </button>
+                        </div>
+
+                        <!-- BAHAGIAN PERBANDINGAN JAWAPAN (DIPAPARKAN SELEPAS HANTAR JAWAPAN YANG BETUL) -->
+                        <div id="skema-jawapan-kontena" class="mt-6 space-y-6 hidden">
+                            <div class="p-0.5 bg-gradient-to-r from-emerald-300 to-indigo-400 rounded-2xl shadow-sm">
+                                <div class="bg-white p-5 rounded-[14px] space-y-4">
+                                    <div class="flex items-center space-x-2 text-indigo-950 pb-2 border-b border-slate-100">
+                                        <i class="ph ph-scales text-2xl text-indigo-400"></i>
+                                        <h4 class="font-display font-bold text-sm">Analisis & Perbandingan Jawapan</h4>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                        <!-- Panel Kiri: Jawapan Anda (Murid) -->
+                                        <div class="p-4 bg-slate-50/80 rounded-xl border border-slate-200/60 space-y-3">
+                                            <div class="flex items-center space-x-1.5 text-slate-700">
+                                                <i class="ph ph-user-circle text-lg"></i>
+                                                <h5 class="font-display font-bold text-xs uppercase tracking-wider">Jawapan Anda</h5>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-slate-200/50 min-h-[60px]">
+                                                <p id="perbandingan-jawapan-murid-teks" class="text-xs text-slate-700 whitespace-pre-line leading-relaxed font-medium">-</p>
+                                            </div>
+                                            <!-- Lampiran Gambar Murid jika ada -->
+                                            <div id="perbandingan-jawapan-murid-gambar-wrapper" class="hidden space-y-1">
+                                                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Langkah Kerja Diunggah:</p>
+                                                <img id="perbandingan-jawapan-murid-gambar" src="" class="max-h-48 rounded-lg border border-slate-200 bg-white p-1 mx-auto shadow-xs">
+                                            </div>
+                                        </div>
+
+                                        <!-- Panel Kanan: Skema Rujukan Guru -->
+                                        <div class="p-4 bg-amber-50/70 rounded-xl border border-amber-200/40 space-y-3">
+                                            <div class="flex items-center space-x-1.5 text-amber-850">
+                                                <i class="ph ph-seal-check text-lg"></i>
+                                                <h5 class="font-display font-bold text-xs uppercase tracking-wider">Skema Rujukan & Jalan Kerja</h5>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-amber-100">
+                                                <p class="text-[9px] text-amber-700 font-bold uppercase tracking-wider">Jawapan Akhir:</p>
+                                                <p id="skema-jawapan-akhir" class="text-xs font-bold text-slate-800 mt-0.5">-</p>
+                                            </div>
+                                            <div class="p-3 bg-white rounded-lg border border-amber-100">
+                                                <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider mb-1">Langkah Demi Langkah:</p>
+                                                <p id="skema-jalan-kerja" class="text-xs text-slate-650 leading-relaxed whitespace-pre-line font-medium">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KABINET LENCANA -->
+                    <div class="glass-panel rounded-3xl p-6">
+                        <h4 class="font-display font-bold text-sm text-slate-800 mb-4 flex items-center">
+                            <i class="ph ph-shield-star text-amber-400 text-lg mr-2"></i> Kabinet Lencana Saya
+                        </h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="student-badges-container">
+                            <!-- Dimuatkan dinamik -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PEMBIMBING AI & LEADERBOARD -->
+                <div class="space-y-6">
+                    <!-- PEMBIMBING AI -->
+                    <div class="glass-panel rounded-3xl p-5 relative overflow-hidden flex flex-col h-[480px]">
+                        <div class="flex items-center justify-between border-b border-slate-200/80 pb-3 mb-4">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-500 flex items-center justify-center border border-indigo-100">
+                                    <i class="ph ph-sparkle text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-xs text-slate-800">Pembimbing AI</h4>
+                                    <p class="text-[8px] text-emerald-600 flex items-center font-bold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-ping"></span> Gemini 3 Flash Aktif
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="text-[8px] text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md font-bold" id="ai-usage-badge">
+                                0 / 5 Sesi
+                            </span>
+                        </div>
+
+                        <!-- Chatbox -->
+                        <div id="ai-chat-box" class="flex-grow overflow-y-auto space-y-3 mb-4 pr-1 text-[11px] leading-relaxed">
+                            <div class="flex items-start gap-2 max-w-[85%]">
+                                <div class="w-5 h-5 rounded bg-indigo-50 text-indigo-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="ph ph-sparkle"></i>
+                                </div>
+                                <div class="bg-white border border-slate-200 text-slate-650 p-2.5 rounded-xl rounded-tl-none shadow-sm">
+                                    Hai! Saya ialah pembimbing Matematik anda. Sebelum anda hantar jawapan, saya hanya boleh memberikan petunjuk dan soalan panduan. Sila tanya jika perlukan bantuan!
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat input -->
+                        <div class="flex items-center gap-2 mt-auto">
+                            <input type="text" id="ai-input-message" placeholder="Tanya petunjuk soalan..." 
+                                   class="flex-grow bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-850 placeholder-slate-400 focus:outline-none focus:border-indigo-400 shadow-sm"
+                                   onkeypress="if(event.key === 'Enter') tanyaAIMatematik()">
+                            <button onclick="tanyaAIMatematik()" class="p-2.5 bg-indigo-400 hover:bg-indigo-500 text-white rounded-xl shadow-sm transition">
+                                <i class="ph ph-paper-plane-tilt text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- LEADERBOARD TOP 10 -->
+                    <div class="glass-panel rounded-3xl p-5">
+                        <h4 class="font-display font-bold text-xs uppercase tracking-wider text-slate-500 mb-4 flex items-center justify-between">
+                            <span>Papan Skor Kelas (Top 10)</span>
+                            <i class="ph ph-trophy text-amber-400 text-lg"></i>
+                        </h4>
+                        <div class="space-y-2.5" id="mini-papan-skor">
+                            <!-- Dimuatkan dinamik -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD GURU -->
+        <section id="dashboard-guru" class="space-y-6 hidden">
+            <!-- Statistik Kad Guru -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="glass-panel rounded-2xl p-4">
+                    <p class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Jumlah Ahli Kelas</p>
+                    <p id="total-students-count" class="font-display font-bold text-2xl text-slate-800 mt-1">31 Orang</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 bg-emerald-50/50 border-emerald-100">
+                    <p class="text-[9px] text-emerald-700 font-bold uppercase tracking-wider">Menjawab Hari Ini</p>
+                    <p id="guru-answered-count" class="font-display font-bold text-2xl text-emerald-600 mt-1">0</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 bg-rose-50/50 border-rose-100">
+                    <p class="text-[9px] text-rose-700 font-bold uppercase tracking-wider">Belum Jawab Hari Ini</p>
+                    <p id="guru-unanswered-count" class="font-display font-bold text-2xl text-rose-550 mt-1">31</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 bg-amber-50/50 border-amber-100">
+                    <p class="text-[9px] text-amber-700 font-bold uppercase tracking-wider">Kena Amaran (3 Hari+)</p>
+                    <p id="guru-warning-count" class="font-display font-bold text-2xl text-amber-600 mt-1">0</p>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 bg-purple-50/50 border-purple-100">
+                    <p class="text-[9px] text-purple-700 font-bold uppercase tracking-wider">Purata Skor Kelas</p>
+                    <p id="guru-average-score" class="font-display font-bold text-2xl text-purple-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- TAB MENU GURU -->
+            <div class="flex border-b border-slate-200">
+                <button onclick="tukarTabGuru('murid-list')" id="tab-guru-murid-list" class="px-5 py-3 text-xs font-bold border-b-2 border-indigo-500 text-slate-800 transition">
+                    <i class="ph ph-users-three mr-1.5 text-sm"></i>Senarai Murid & Kemajuan
+                </button>
+                <button onclick="tukarTabGuru('soalan-management')" id="tab-guru-soalan-management" class="px-5 py-3 text-xs font-bold text-slate-500 hover:text-slate-800 transition border-b-2 border-transparent">
+                    <i class="ph ph-file-plus mr-1.5 text-sm"></i>Urusan Soalan Harian
+                </button>
+                <button onclick="tukarTabGuru('kajian-tindakan')" id="tab-guru-kajian-tindakan" class="px-5 py-3 text-xs font-bold text-slate-500 hover:text-slate-800 transition border-b-2 border-transparent">
+                    <i class="ph ph-chart-bar mr-1.5 text-sm"></i>Kajian Tindakan (Pre-Post)
+                </button>
+            </div>
+
+            <!-- SUB TAB 1: SENARAI MURID & KEMAJUAN (TERMASUK KAWALAN RESET & EKSPORT) -->
+            <div id="sub-panel-murid-list" class="space-y-6">
+                <!-- Penapis Data & Butang Operasi -->
+                <div class="glass-panel rounded-2xl p-4 grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
+                    <div class="relative">
+                        <input type="text" id="guru-carian-nama" oninput="aplikasiPenapisGuru()" placeholder="Cari nama murid..." 
+                               class="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-indigo-400 shadow-sm">
+                        <i class="ph ph-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                    </div>
+                    <select id="guru-penapis-status" onchange="aplikasiPenapisGuru()" class="bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-600 focus:outline-none shadow-sm">
+                        <option value="semua">Semua Status</option>
+                        <option value="aktif">Telah Mendaftar (Aktif)</option>
+                        <option value="belum-daftar">Belum Mendaftar</option>
+                        <option value="amaran">Sedang Kena Amaran</option>
+                    </select>
+                    
+                    <!-- Butang Set Semula Pangkalan Data Diletakkan Di Sini (Hanya Guru Sahaja) -->
+                    <button onclick="bukaModalKonfirmasiSetSemula()" class="py-2 px-4 bg-rose-50 hover:bg-rose-100 text-rose-750 border border-rose-200 rounded-lg text-xs font-bold shadow-sm transition flex items-center justify-center space-x-1.5">
+                        <i class="ph ph-arrow-counter-clockwise"></i>
+                        <span>Set Semula Data Demo</span>
+                    </button>
+
+                    <!-- Butang Eksport CSV Kajian Tindakan -->
+                    <button onclick="eksportKajianTindakanCSV()" class="py-2 px-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-750 border border-emerald-200 rounded-lg text-xs font-bold shadow-sm transition flex items-center justify-center space-x-1.5">
+                        <i class="ph ph-download-simple"></i>
+                        <span>Eksport CSV Kajian Tindakan</span>
+                    </button>
+                </div>
+
+                <!-- JADUAL KEMAJUAN MURID -->
+                <div class="glass-panel rounded-2xl overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 uppercase tracking-wider border-b border-slate-200">
+                                    <th class="p-4">Bil</th>
+                                    <th class="p-4">Nama Murid</th>
+                                    <th class="p-4">ID DELIMa Murid</th>
+                                    <th class="p-4 text-center">Status</th>
+                                    <th class="p-4 text-center">Mata</th>
+                                    <th class="p-4 text-center">Streak</th>
+                                    <th class="p-4 text-center">Amaran</th>
+                                    <th class="p-4">Tindakan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guru-jadual-murid-badan" class="divide-y divide-slate-100 bg-white">
+                                <!-- Dimuatkan dinamik -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB TAB 2: URUSAN SOALAN HARIAN -->
+            <div id="sub-panel-soalan-management" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- BORANG BINA SOALAN -->
+                <div class="glass-panel rounded-2xl p-5 space-y-4 h-fit">
+                    <h4 class="font-display font-bold text-xs text-slate-800 border-b border-slate-100 pb-2 mb-3 uppercase tracking-wider">
+                        Terbitkan Soalan Harian Baru
+                    </h4>
+                    
+                    <div class="flex justify-between items-center bg-indigo-50 border border-indigo-100 p-3 rounded-xl mb-2">
+                        <span class="text-[10px] font-bold text-indigo-700">Gunakan Gemini 3 Flash</span>
+                        <button onclick="janaSoalanMatematikDenganGemini()" class="px-3 py-1 bg-indigo-400 hover:bg-indigo-500 text-white rounded-lg text-[9px] font-bold shadow-sm transition flex items-center space-x-1">
+                            <i class="ph ph-magic-wand"></i>
+                            <span>Jana Soalan AI</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Tarikh Penerbitan:</label>
+                            <input type="date" id="soalan-input-tarikh" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-850 focus:outline-none focus:border-indigo-400 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Tajuk Tugasan:</label>
+                            <input type="text" id="soalan-input-tajuk" placeholder="Contoh: Sukatan Serakan Data" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-850 focus:outline-none focus:border-indigo-400 shadow-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Topik Silibus:</label>
+                                <select id="soalan-input-topik" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-600 focus:outline-none shadow-sm">
+                                    <option value="Topik 8">Topik 8: Sukatan Serakan</option>
+                                    <option value="Topik 9">Topik 9: Kebarangkalian</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Kesukaran:</label>
+                                <select id="soalan-input-kesukaran" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-600 focus:outline-none shadow-sm">
+                                    <option value="Mudah">Mudah</option>
+                                    <option value="Sederhana" selected>Sederhana</option>
+                                    <option value="Sukar">Sukar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Muat Naik Gambar Soalan (Guru) -->
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Lampiran Gambar Rajah (Graf / Gambar Rajah):</label>
+                            <div class="flex items-center gap-2">
+                                <label class="flex-grow flex items-center justify-center space-x-2 px-3 py-2 bg-white hover:bg-slate-50 text-slate-600 rounded-lg border border-slate-200 cursor-pointer transition shadow-sm">
+                                    <i class="ph ph-image text-sm"></i>
+                                    <span class="text-[10px] font-bold">Pilih Gambar Soalan</span>
+                                    <input type="file" id="guru-file-lampiran" accept="image/*" onchange="prosesPratontonSoalanGuru(this)" class="hidden">
+                                </label>
+                            </div>
+                            <div id="pratonton-soalan-guru-wrapper" class="mt-2 hidden">
+                                <div class="relative inline-block">
+                                    <img id="pratonton-soalan-guru" src="" class="max-h-24 rounded border border-purple-200">
+                                    <button type="button" onclick="buangGambarSoalanGuru()" class="absolute -top-1.5 -right-1.5 p-0.5 bg-red-500 rounded-full text-white shadow">
+                                        <i class="ph ph-x text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Teks Tugasan / Soalan:</label>
+                            <textarea id="soalan-input-teks" rows="4" placeholder="Masukkan kenyataan atau soalan matematik lengkap..." class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-850 focus:outline-none focus:border-indigo-400 shadow-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Jawapan Akhir Rujukan:</label>
+                            <input type="text" id="soalan-input-jawapan" placeholder="Contoh: 14.56" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-850 focus:outline-none focus:border-indigo-400 shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">Penyelesaian Langkah Demi Langkah:</label>
+                            <textarea id="soalan-input-jalan-kerja" rows="4" placeholder="Tulis langkah penyelesaian lengkap untuk rujukan pelajar..." class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs text-slate-850 focus:outline-none focus:border-indigo-400 shadow-sm"></textarea>
+                        </div>
+
+                        <button onclick="simpanSoalanGuru()" class="w-full py-2.5 bg-indigo-400 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold shadow-sm transition">
+                            <i class="ph ph-check-square mr-1"></i> Terbitkan Soalan Harian
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SENARAI SOALAN TERBITAN -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="glass-panel rounded-2xl p-5">
+                        <h4 class="font-display font-bold text-xs text-slate-800 mb-4 uppercase tracking-wider">
+                            Senarai Soalan Terbitan
+                        </h4>
+                        <div class="space-y-3" id="guru-senarai-soalan-kontena">
+                            <!-- Dimuatkan dinamik -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB TAB 3: KAJIAN TINDAKAN -->
+            <div id="sub-panel-kajian-tindakan" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="glass-panel rounded-2xl p-5 border border-indigo-100 bg-white">
+                        <p class="text-[9px] text-indigo-500 font-bold uppercase tracking-wider">Peningkatan Penglibatan</p>
+                        <h4 class="font-display font-bold text-sm text-slate-800 mt-1">Pra vs Pasca Intervensi</h4>
+                        <p class="text-[10px] text-slate-500 mt-2 leading-relaxed">Mengkaji pola peningkatan kadar respons pelajar hasil daripada sistem kuiz AI MathQuest.</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border border-emerald-100 bg-white">
+                        <p class="text-[9px] text-emerald-600 font-bold uppercase tracking-wider">Peratus Penyiapan Pra-Intervensi</p>
+                        <p id="kajian-penyiapan-pra" class="font-display font-bold text-2xl text-emerald-600 mt-1">12.5%</p>
+                        <p class="text-[9px] text-slate-400 mt-1">Purata Fasa Sebelum Intervensi</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border border-purple-100 bg-white">
+                        <p class="text-[9px] text-purple-600 font-bold uppercase tracking-wider">Peratus Penyiapan Pasca-Intervensi</p>
+                        <p id="kajian-penyiapan-pasca" class="font-display font-bold text-2xl text-purple-600 mt-1">0%</p>
+                        <p class="text-[9px] text-slate-400 mt-1">Kadar Penyertaan Terkini</p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border border-amber-100 bg-white">
+                        <p class="text-[9px] text-amber-600 font-bold uppercase tracking-wider">Kesan Impak Intervensi</p>
+                        <p id="kajian-peningkatan" class="font-display font-bold text-2xl text-amber-600 mt-1">+0%</p>
+                        <p class="text-[9px] text-slate-400 mt-1">Peningkatan Kadar Respons</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="glass-panel rounded-2xl p-6 bg-white">
+                        <h4 class="font-display font-bold text-xs text-slate-800 mb-4 uppercase tracking-wider">
+                            Rangka Kitaran Kajian Tindakan (Kemmis & McTaggart)
+                        </h4>
+                        <div class="space-y-4 text-xs leading-relaxed">
+                            <div class="p-3.5 bg-indigo-50/50 rounded-xl border border-indigo-100">
+                                <h5 class="font-bold text-indigo-750">1. Merancang (Plan)</h5>
+                                <p class="text-slate-650 mt-1">Mengintegrasikan "AI MathQuest Daily" sebagai mekanisma ganjaran digital untuk mengatasi masalah keciciran murid melengkapkan latihan Matematik.</p>
+                            </div>
+                            <div class="p-3.5 bg-emerald-50/50 rounded-xl border border-emerald-100">
+                                <h5 class="font-bold text-emerald-750">2. Bertindak & Memerhati (Act & Observe)</h5>
+                                <p class="text-slate-650 mt-1">Memantau penyertaan harian menggunakan data automatik bagi mengenal pasti murid yang memerlukan peringatan atau amaran inaktiviti.</p>
+                            </div>
+                            <div class="p-3.5 bg-amber-50/50 rounded-xl border border-amber-100">
+                                <h5 class="font-bold text-amber-755">3. Merefleksi (Reflect)</h5>
+                                <p class="text-slate-650 mt-1">Membuktikan keberkesanan menerusi data visual peratus penyiapan pra-pasca, kadar sifar amaran inaktiviti, dan konsistensi 'streak'.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 bg-white flex flex-col justify-between">
+                        <h4 class="font-display font-bold text-xs text-slate-800 mb-3 uppercase tracking-wider">
+                            Pola Indikator Kajian Tindakan
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+                                <span class="text-xs text-slate-500">Purata Ketepatan Jawapan Kali Pertama</span>
+                                <span id="kajian-ketepatan-pertama" class="text-xs font-bold text-slate-800">0%</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+                                <span class="text-xs text-slate-500">Purata Bilangan Hari Amaran Dicetuskan</span>
+                                <span id="kajian-purata-amaran" class="text-xs font-bold text-amber-600">0.0 Hari</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+                                <span class="text-xs text-slate-500">Purata Streak Hari Aktif Tertinggi Kelas</span>
+                                <span id="kajian-purata-streak" class="text-xs font-bold text-emerald-600">0.0 Hari</span>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-xl text-center border border-slate-100 mt-4">
+                            <p class="text-[10px] text-slate-450 italic leading-normal">"Statistik ini dihitung secara dinamik berdasarkan interaksi murni murid 4M1 di dalam sistem."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER PORTAL -->
+    <footer class="glass-panel border-t border-slate-200 px-4 py-4 text-center text-[10px] text-slate-450 mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <p>© 2026 AI MathQuest Daily. Kurikulum Matematik Tingkatan 4 KSSM.</p>
+        </div>
+    </footer>
+
+    <!-- ======================= MODAL SYSTEM (REPLACES NATIVE ALERTS) ======================= -->
+    
+    <!-- 1. NOTIFICATION TOAST/MODAL -->
+    <div id="custom-modal-toast" class="fixed inset-0 bg-black/40 backdrop-filter backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-sm w-full rounded-2xl p-5 text-center space-y-4 shadow-xl">
+            <div id="toast-icon-wrapper" class="w-12 h-12 rounded-full flex items-center justify-center mx-auto text-xl">
+                <i id="toast-icon" class="ph ph-info"></i>
+            </div>
+            <div>
+                <h4 id="toast-title" class="font-display font-bold text-slate-800 text-sm">Notifikasi</h4>
+                <p id="toast-message" class="text-xs text-slate-600 mt-1 leading-relaxed">Mesej kandungan di sini.</p>
+            </div>
+            <button onclick="tutupToastModal()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-850 text-xs font-bold rounded-xl transition">
+                Faham
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. CONFIRMATION DIALOG MODAL -->
+    <div id="custom-modal-confirm" class="fixed inset-0 bg-black/40 backdrop-filter backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-sm w-full rounded-2xl p-5 text-center space-y-4 shadow-xl">
+            <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto text-xl">
+                <i class="ph ph-warning"></i>
+            </div>
+            <div>
+                <h4 id="confirm-title" class="font-display font-bold text-slate-800 text-sm">Adakah Anda Pasti?</h4>
+                <p id="confirm-message" class="text-xs text-slate-650 mt-1 leading-relaxed">Tindakan ini tidak boleh diundurkan.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="tutupConfirmModal()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-650 text-xs font-bold rounded-xl transition">
+                    Batal
+                </button>
+                <button id="confirm-yes-btn" class="flex-1 py-2 bg-rose-550 hover:bg-rose-650 text-white text-xs font-bold rounded-xl transition shadow-sm">
+                    Sahkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MODAL PENYEMAKAN JAWAPAN (GURU) -->
+    <div id="modal-semak-guru" class="fixed inset-0 bg-black/40 backdrop-filter backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-2xl w-full rounded-2xl p-6 max-h-[90vh] overflow-y-auto space-y-4 shadow-xl">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                <h4 class="font-display font-bold text-base text-slate-800 uppercase tracking-wider">Penilaian & Semakan Tugasan</h4>
+                <button onclick="tutupModalSemakan()" class="text-slate-400 hover:text-slate-600">
+                    <i class="ph ph-x text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4 text-xs leading-relaxed">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <span class="text-[10px] text-slate-500 font-bold uppercase">Nama Pelajar:</span>
+                        <p id="semakan-nama-pelajar" class="text-xs font-bold text-slate-800 mt-0.5">-</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-slate-500 font-bold uppercase">Tarikh Soalan:</span>
+                        <p id="semakan-tarikh-tugasan" class="text-xs text-slate-600 mt-0.5">-</p>
+                    </div>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                    <span class="text-[9px] text-indigo-600 uppercase font-bold tracking-wider">Jawapan Pelajar:</span>
+                    <p id="semakan-jawapan-teks" class="text-xs text-slate-700 mt-1 whitespace-pre-line font-medium">-</p>
+                </div>
+
+                <!-- Paparan Gambar Jawapan di bahagian Semakan Guru -->
+                <div id="semakan-lampiran-wrapper" class="hidden">
+                    <span class="text-[9px] text-amber-600 uppercase font-bold tracking-wider">Lampiran Bukti Kerja:</span>
+                    <div class="mt-2">
+                        <img id="semakan-lampiran-imej" src="" class="max-h-60 rounded-xl border border-slate-200 bg-white p-1 mx-auto shadow-sm" alt="Lampiran Murid">
+                    </div>
+                </div>
+
+                <!-- Borang Permarkahan -->
+                <div class="p-4 bg-indigo-50/50 rounded-xl border border-indigo-100 space-y-3">
+                    <h5 class="font-bold text-indigo-750">Pemberian Markah & Penilaian Semula:</h5>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[9px] text-slate-500 font-bold uppercase tracking-wider mb-1">Mata Ketepatan (0-10):</label>
+                            <input type="number" id="skor-input-ketepatan" max="10" min="0" class="w-full bg-white border border-slate-200 rounded p-2 text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-slate-500 font-bold uppercase tracking-wider mb-1">Mata Kerja Gambar (0-5):</label>
+                            <input type="number" id="skor-input-langkah" max="5" min="0" class="w-full bg-white border border-slate-200 rounded p-2 text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] text-slate-500 font-bold uppercase tracking-wider mb-1">Status Penilaian:</label>
+                            <select id="skor-input-status" class="w-full bg-white border border-slate-200 rounded p-2 text-slate-650">
+                                <option value="Disemak">Lulus & Sahkan</option>
+                                <option value="Sudah Dihantar">Perlu Hantar Semula (Buka Semula)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 border-t border-slate-200 pt-3">
+                <button onclick="tutupModalSemakan()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-650 rounded-xl text-xs font-bold">Batal</button>
+                <button onclick="simpanKeputusanSemakan()" class="px-4 py-2 bg-emerald-400 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold shadow-sm">
+                    Simpan Markah & Ulas
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MODAL POPUP PENERIMAAN LENCANA BARU -->
+    <div id="modal-lencana" class="fixed inset-0 bg-black/40 backdrop-filter backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center space-y-4 gold-border relative overflow-hidden shadow-xl">
+            <div class="absolute -top-10 -left-10 w-24 h-24 bg-amber-500/10 rounded-full blur-xl"></div>
+            <div class="w-20 h-20 bg-gradient-to-tr from-amber-450 to-yellow-300 rounded-full flex items-center justify-center mx-auto text-slate-900 shadow-md">
+                <i class="ph ph-crown text-4xl animate-bounce"></i>
+            </div>
+            <div>
+                <span class="text-[9px] text-amber-700 font-bold uppercase tracking-widest">Syabas! Lencana Baharu Diperoleh</span>
+                <h4 id="lencana-title" class="font-display font-bold text-xl text-slate-800 mt-1">-</h4>
+                <p id="lencana-desc" class="text-xs text-slate-650 mt-2 leading-relaxed">-</p>
+            </div>
+            <button onclick="tutupModalLencana()" class="w-full py-2.5 bg-gradient-to-r from-amber-450 to-amber-400 hover:from-amber-550 hover:to-amber-500 text-white font-bold rounded-xl text-xs transition">
+                Terima Kasih! <i class="ph ph-hand-heart ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. MODAL POPUP AMARAN INAKTIVITI (3 HARI BERTURUT-TURUT) -->
+    <div id="modal-amaran-inaktiviti" class="fixed inset-0 bg-black/50 backdrop-filter backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel max-w-sm w-full rounded-3xl p-6 text-center space-y-4 border border-red-200 relative overflow-hidden shadow-xl">
+            <div class="absolute -top-10 -left-10 w-24 h-24 bg-red-500/10 rounded-full blur-xl"></div>
+            <div class="w-20 h-20 bg-gradient-to-tr from-red-500 to-rose-400 rounded-full flex items-center justify-center mx-auto text-white shadow-md">
+                <i class="ph ph-warning-octagon text-4xl animate-pulse"></i>
+            </div>
+            <div>
+                <span class="text-[9px] text-red-650 font-bold uppercase tracking-widest">AMARAN KERAS: REKOD TIDAK AKTIF</span>
+                <h4 class="font-display font-bold text-lg text-slate-800 mt-1">Sila Ambil Tindakan!</h4>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    Anda dikesan tidak menjawab soalan latihan harian selama <span class="font-bold text-amber-600">3 hari atau lebih berturut-turut</span>. Rekod pencapaian dan rantaian streak anda terjejas!
+                </p>
+            </div>
+            <button onclick="tutupModalAmaran()" class="w-full py-2.5 bg-gradient-to-r from-red-400 to-rose-400 hover:from-red-500 hover:to-rose-500 text-white font-bold rounded-xl text-xs transition shadow-sm">
+                Saya Faham & Sedia Menjawab <i class="ph ph-arrow-right ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ======================= JAVASCRIPT CODE SYSTEM ======================= -->
+    <script>
+        const APP_ID = "mathquest_4m1_v6_stable";
+
+        // Senarai 31 Murid Rasmi Kelas 4M1 (Selesa dengan edited-image.png)
+        const SENARAI_MURID_SAH = [
+            "AARON ZIKRY BIN MOHD KHUZAIRY",
+            "ABDUL MUHAIMIN MIKAEL BIN ABD MUTALIB",
+            "AHMAD QUSYAIRI DANISH BIN MUHAMMAD HELMI",
+            "AISYA SYAZWIN BINTI SHAMSUZLAN",
+            "AMMAR BIN AMINUDDIN",
+            "ARIF WAFIQ BIN NASRUL KHAIRI",
+            "FARZANA AMANI BINTI FAIZEL",
+            "HARRAZ RIFAEL BIN FAIZUL NIZAM",
+            "LAILA QHAISYA BINTI ZAIRUL AFFENDI",
+            "MARYAM BAHIYAH BINTI HANAFFI",
+            "MIA ZAHRAA' SOFEA BINTI MOHD FADLI",
+            "MUHAMMAD ADAM HARRIZ BIN HASBOLLAH",
+            "MUHAMMAD AFDAL ISKANDAR BIN MOHD NAZRI",
+            "MUHAMMAD AKMAL ZIQRI BIN MOHD ZAKI",
+            "MUHAMMAD AMMAR DANISH BIN MOHD KHAIRUL AZMIZAN",
+            "MUHAMMAD EMRAN MUQHRIZ BIN AZMAN",
+            "MUHAMMAD FA'ID FARISH BIN AHMAD RASIDI",
+            "MUHAMMAD FAIZ BIN KHAIRI",
+            "MUHAMMAD FAIZ DANIAL BIN MOHAMMAD FAISAL",
+            "MUHAMMAD FATEHIN BIN MUHAMMAD FAUZY",
+            "MUHAMMAD HADI ISYRAF BIN HELMY",
+            "MUHAMMAD HARITH FARHAN BIN MOHD SAFIE",
+            "MUHAMMAD HASIF BIN FAIZUL",
+            "MUHAMMAD HAZIQ SYAZWAN BIN MUHAMAD FAIZAL",
+            "MUHAMMAD IMAN NASHRIQ BIN ZURAIMI",
+            "MUHAMMAD IRFAN HAKIM BIN AZIZUL HAKIM",
+            "MUHAMMAD SHAZWAN HAZIQ BIN MOHD SHUHAIMI",
+            "NURIN KHALIESAH BINTI MAZLAN",
+            "OZLIN QALISHA ADELIA BINTI NOORRIZUAN",
+            "QASHRINA AMIRAH BINTI IZHAR SHAFAWEY",
+            "TENGKU MUHAMMAD HANIF BIN TENGKU MUHAMMAD NASIR"
+        ];
+
+        // 7 Soalan Contoh Sedia Ada (Topik 8 & Topik 9)
+        const SOALAN_CONTOH = [
+            {
+                date: "2026-07-11",
+                title: "Topik 8: Julat Antara Kuartil",
+                topic: "Topik 8",
+                difficulty: "Mudah",
+                text: "Diberi set data berikut: 3, 5, 6, 8, 12, 15, 18, 22.\nKira julat antara kuartil bagi set data tersebut.",
+                maxPoints: 25,
+                dueDate: "2026-07-11",
+                refAnswer: "11",
+                solution: "Langkah 1: Susun data (sudah tersusun): 3, 5, 6, 8, 12, 15, 18, 22 (Jumlah N = 8)\nLangkah 2: Kira Kuartil Pertama (Q1) = Nilai ke-(1/4 * 8) = Purata nilai ke-2 dan ke-3 = (5 + 6)/2 = 5.5\nLangkah 3: Kira Kuartil Ketiga (Q3) = Nilai ke-(3/4 * 8) = Purata nilai ke-6 dan ke-7 = (15 + 18)/2 = 16.5\nLangkah 4: Julat Antara Kuartil = Q3 - Q1 = 16.5 - 5.5 = 11.0",
+                attachment: ""
+            },
+            {
+                date: "2026-07-12",
+                title: "Topik 8: Pengiraan Varians",
+                topic: "Topik 8",
+                difficulty: "Sederhana",
+                text: "Diberi satu set data: 2, 4, 6, 8, 10.\nHitung nilai varians bagi set data tak terkumpul ini.",
+                maxPoints: 25,
+                dueDate: "2026-07-12",
+                refAnswer: "8",
+                solution: "Langkah 1: Kira Min (μ) = (2 + 4 + 6 + 8 + 10) / 5 = 30 / 5 = 6\nLangkah 2: Varians (σ²) = Σ(x - μ)² / N\n= [(2-6)² + (4-6)² + (6-6)² + (8-6)² + (10-6)²] / 5\n= [16 + 4 + 0 + 4 + 16] / 5 = 40 / 5 = 8",
+                attachment: ""
+            },
+            {
+                date: "2026-07-13",
+                title: "Topik 8: Kesan Perubahan Sisihan Piawai",
+                topic: "Topik 8",
+                difficulty: "Sukar",
+                text: "Satu set data mempunyai sisihan piawai 2.83. Jika setiap nilai dalam set data itu didarab dengan 2 dan kemudian ditambah with 3, hitung nilai sisihan piawai yang baharu.",
+                maxPoints: 25,
+                dueDate: "2026-07-13",
+                refAnswer: "5.66",
+                solution: "Langkah 1: Ketahui sifat kesan perubahan data.\n- Apabila ditambah pemalar (+3), nilai sisihan piawai TIDAK berubah.\n- Apabila didarab dengan pemalar (x2), nilai sisihan piawai akan DIDARAB dengan pemalar tersebut.\nLangkah 2: Sisihan piawai baharu = 2.83 * 2 = 5.66",
+                attachment: ""
+            },
+            {
+                date: "2026-07-14",
+                title: "Topik 9: Peristiwa Bersandar",
+                topic: "Topik 9",
+                difficulty: "Sederhana",
+                text: "Sebuah kotak mengandungi 4 guli merah and 6 guli biru. Dua biji guli dipilih secara rawak satu demi satu tanpa pemulangan. Kira kebarangkalian memilih kedua-dua guli merah.",
+                maxPoints: 25,
+                dueDate: "2026-07-14",
+                refAnswer: "2/15",
+                solution: "Langkah 1: Kebarangkalian mendapat guli merah pertama = 4/10 = 2/5\nLangkah 2: Saki baki guli merah = 3, Jumlah guli = 9.\nKebarangkalian mendapat guli merah kedua = 3/9 = 1/3\nLangkah 3: Kebarangkalian (Merah, Merah) = 2/5 * 1/3 = 2/15",
+                attachment: ""
+            },
+            {
+                date: "2026-07-15",
+                title: "Topik 9: Peristiwa Saling Eksklusif",
+                topic: "Topik 9",
+                difficulty: "Mudah",
+                text: "Kebarangkalian peristiwa A berlaku ialah 0.3 and kebarangkalian peristiwa B berlaku ialah 0.4. Jika A dan B ialah peristiwa saling eksklusif, cari kebarangkalian peristiwa A atau B berlaku.",
+                maxPoints: 25,
+                dueDate: "2026-07-15",
+                refAnswer: "0.7",
+                solution: "Langkah 1: Bagi peristiwa saling eksklusif, kebarangkalian A atau B dihitung melalui formula:\nP(A atau B) = P(A) + P(B)\nLangkah 2: P(A atau B) = 0.3 + 0.4 = 0.7",
+                attachment: ""
+            },
+            {
+                date: "2026-07-16",
+                title: "Topik 9: Peristiwa Tak Bersandar",
+                topic: "Topik 9",
+                difficulty: "Mudah",
+                text: "Dua biji dadu adil dilambung serentak. Hitung kebarangkalian mendapat kedua-dua nombor genap.",
+                maxPoints: 25,
+                dueDate: "2026-07-16",
+                refAnswer: "1/4",
+                solution: "Langkah 1: Kebarangkalian mendapat genap pada dadu pertama = 3/6 = 1/2 (Nombor genap: 2, 4, 6)\nLangkah 2: Kebarangkalian mendapat genap pada dadu kedua = 3/6 = 1/2\nLangkah 3: Oleh sebab peristiwa ini tak bersandar, P(Genap dan Genap) = 1/2 * 1/2 = 1/4",
+                attachment: ""
+            },
+            {
+                date: "2026-07-17",
+                title: "Topik 8: Sukatan Plot Kotak",
+                topic: "Topik 8",
+                difficulty: "Sederhana",
+                text: "Di dalam satu plot kotak bagi prestasi kuiz Matematik 4M1, nilai Kuartil Pertama (Q1) ialah 12 dan Kuartil Ketiga (Q3) ialah 26. Cari julat antara kuartil bagi prestasi ini.",
+                maxPoints: 25,
+                dueDate: "2026-07-17",
+                refAnswer: "14",
+                solution: "Langkah 1: Rumus Julat Antara Kuartil = Q3 - Q1\nLangkah 2: Julat Antara Kuartil = 26 - 12 = 14",
+                attachment: ""
+            }
+        ];
+
+        // Struktur Lencana Ganjaran
+        const REKOD_LENCANA = {
+            "First Step": { title: "First Step", desc: "Berjaya menghantar jawapan pertama anda." },
+            "3-Day Streak": { title: "3-Day Streak", desc: "Mengekalkan rantaian hantaran selama 3 hari berturut-turut." },
+            "Weekly Warrior": { title: "Weekly Warrior", desc: "Konsisten menjawab selama 7 hari berturut-turut." },
+            "Data Detective": { title: "Data Detective", desc: "Selesai menjawab 5 soalan berkaitan Topik 8." },
+            "Probability Pro": { title: "Probability Pro", desc: "Selesai menjawab 5 soalan berkaitan Topik 9." },
+            "AI Smart User": { title: "AI Smart User", desc: "Telah berbincang dengan Pembimbing AI sekurang-kurangnya 5 kali." },
+            "MathQuest Champion": { title: "MathQuest Champion", desc: "Mencapai markah kumulatif kelas sebanyak 200 mata." }
+        };
+
+        // Pangkalan data aktif
+        let db = {
+            questions: [],
+            students: [],
+            submissions: []
+        };
+
+        let sesiSeka = {
+            currentUser: null,
+            role: ""
+        };
+
+        let globalBorangGambarBase64 = "";
+        let globalSoalanGuruGambarBase64 = "";
+        let ID_SEMAKAN_PILIHAN = null;
+
+        // Custom Confirm Callback Store
+        let customConfirmCallback = null;
+
+        window.onload = function() {
+            binaAtauMuatPangkalan();
+            periksaSesiSediaAda();
+        };
+
+        // Custom Toast Dialog
+        function tunjukCustomAlert(tajuk, mesej, jenis = "info") {
+            const toast = document.getElementById("custom-modal-toast");
+            const iconWrap = document.getElementById("toast-icon-wrapper");
+            const icon = document.getElementById("toast-icon");
+            
+            document.getElementById("toast-title").innerText = tajuk;
+            document.getElementById("toast-message").innerText = mesej;
+
+            // Tema visual
+            if (jenis === "success") {
+                iconWrap.className = "w-12 h-12 bg-emerald-50 text-emerald-650 rounded-full flex items-center justify-center mx-auto text-xl";
+                icon.className = "ph ph-check-circle";
+            } else if (jenis === "danger") {
+                iconWrap.className = "w-12 h-12 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto text-xl";
+                icon.className = "ph ph-warning-octagon";
+            } else {
+                iconWrap.className = "w-12 h-12 bg-indigo-50 text-indigo-650 rounded-full flex items-center justify-center mx-auto text-xl";
+                icon.className = "ph ph-info";
+            }
+
+            toast.classList.remove("hidden");
+        }
+
+        function tutupToastModal() {
+            document.getElementById("custom-modal-toast").classList.add("hidden");
+        }
+
+        // Custom Confirmation Dialog
+        function tunjukCustomConfirm(tajuk, mesej, callback) {
+            const modal = document.getElementById("custom-modal-confirm");
+            document.getElementById("confirm-title").innerText = tajuk;
+            document.getElementById("confirm-message").innerText = mesej;
+            
+            customConfirmCallback = callback;
+            modal.classList.remove("hidden");
+        }
+
+        function tutupConfirmModal() {
+            document.getElementById("custom-modal-confirm").classList.add("hidden");
+            customConfirmCallback = null;
+        }
+
+        // Jalankan tindakan sekiranya disahkan
+        document.getElementById("confirm-yes-btn").onclick = function() {
+            if (customConfirmCallback) {
+                customConfirmCallback();
+            }
+            tutupConfirmModal();
+        };
+
+        function binaAtauMuatPangkalan() {
+            try {
+                const qData = localStorage.getItem(`${APP_ID}_questions`);
+                const sData = localStorage.getItem(`${APP_ID}_students`);
+                const subData = localStorage.getItem(`${APP_ID}_submissions`);
+
+                if (qData && sData && subData) {
+                    db.questions = JSON.parse(qData);
+                    db.students = JSON.parse(sData);
+                    db.submissions = JSON.parse(subData);
+
+                    // Pengepaman semula jika senarai murid tidak selari (31 orang)
+                    if (db.students.length !== SENARAI_MURID_SAH.length) {
+                        segerakanSenaraiMuridTempatan();
+                    }
+                } else {
+                    jalankanSetSemulaFizikalSistem();
+                }
+            } catch (e) {
+                console.error("Ralat pangkalan data:", e);
+                jalankanSetSemulaFizikalSistem();
+            }
+        }
+
+        function segerakanSenaraiMuridTempatan() {
+            let updatedList = [];
+            SENARAI_MURID_SAH.forEach(nama => {
+                const formatNama = nama.trim().toUpperCase();
+                const sediaAda = db.students.find(s => s.name === formatNama);
+
+                if (sediaAda) {
+                    // Pelihara rekod kesalahan sedia ada
+                    if (!sediaAda.mistakes) sediaAda.mistakes = {};
+                    updatedList.push(sediaAda);
+                } else {
+                    let mFaiz = (formatNama === "MUHAMMAD FAIZ BIN KHAIRI");
+                    updatedList.push({
+                        name: formatNama,
+                        email: generateDelimaEmail(formatNama),
+                        activated: mFaiz,
+                        points: mFaiz ? 20 : 0,
+                        streak: 0,
+                        badges: mFaiz ? ["First Step"] : [],
+                        aiUsageCount: 0,
+                        firstAttemptCorrect: 0,
+                        warningsReceived: mFaiz ? 1 : 0,
+                        highestStreak: mFaiz ? 1 : 0,
+                        mistakes: {}
+                    });
+                }
+            });
+            db.students = updatedList;
+            simpanPangkalanKeStoran();
+        }
+
+        function generateDelimaEmail(name) {
+            let clean = name.toLowerCase().replace(/[^a-z]/g, "");
+            if (clean.length > 12) clean = clean.substring(0, 12);
+            return `m-${clean}@moe-dl.edu.my`;
+        }
+
+        function bukaModalKonfirmasiSetSemula() {
+            tunjukCustomConfirm(
+                "Mahu Set Semula Data?",
+                "Tindakan ini akan memadamkan keseluruhan rekod penyerahan semasa murid-murid dan mengembalikan pangkalan kepada tetapan contoh asal. Teruskan?",
+                function() {
+                    jalankanSetSemulaFizikalSistem();
+                    tunjukCustomAlert("Berjaya Diset Semula", "Pangkalan data demo utama telah dikembalikan kepada tetapan asal sedia kala.", "success");
+                    window.location.reload();
+                }
+            );
+        }
+
+        function jalankanSetSemulaFizikalSistem() {
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            db.questions = [...SOALAN_CONTOH];
+            db.submissions = [];
+            db.students = [];
+
+            SENARAI_MURID_SAH.forEach(nama => {
+                const formatNama = nama.trim().toUpperCase();
+                let mFaiz = (formatNama === "MUHAMMAD FAIZ BIN KHAIRI");
+
+                db.students.push({
+                    name: formatNama,
+                    email: generateDelimaEmail(formatNama),
+                    activated: mFaiz,
+                    points: mFaiz ? 20 : 0,
+                    streak: 0,
+                    badges: mFaiz ? ["First Step"] : [],
+                    aiUsageCount: 0,
+                    firstAttemptCorrect: 0,
+                    warningsReceived: mFaiz ? 1 : 0,
+                    highestStreak: mFaiz ? 1 : 0,
+                    mistakes: {}
+                });
+            });
+
+            // Gubahan penghantaran lama Muhammad Faiz untuk mencetuskan amaran 3 hari tidak aktif
+            const faizName = "MUHAMMAD FAIZ BIN KHAIRI";
+            db.submissions.push({
+                id: 1111111,
+                studentName: faizName,
+                questionDate: "2026-07-11",
+                submitDate: "2026-07-11",
+                submitTime: "08:30 AM",
+                studentText: "Jawapan saya ialah 11.0. Langkah kerja diselesaikan dalam buku nota.",
+                attachment: "",
+                pointsAwarded: 15,
+                status: "Disemak"
+            }, {
+                id: 2222222,
+                studentName: faizName,
+                questionDate: "2026-07-12",
+                submitDate: "2026-07-12",
+                submitTime: "09:15 AM",
+                studentText: "Varians = 8. Pengiraan: 40 dibahagi 5 = 8.",
+                attachment: "",
+                pointsAwarded: 15,
+                status: "Disemak"
+            });
+
+            simpanPangkalanKeStoran();
+        }
+
+        function simpanPangkalanKeStoran() {
+            localStorage.setItem(`${APP_ID}_questions`, JSON.stringify(db.questions));
+            localStorage.setItem(`${APP_ID}_students`, JSON.stringify(db.students));
+            localStorage.setItem(`${APP_ID}_submissions`, JSON.stringify(db.submissions));
+        }
+
+        function tukarTabLogin(tab) {
+            const btnMurid = document.getElementById("tab-btn-murid");
+            const btnGuru = document.getElementById("tab-btn-guru");
+            const borangMurid = document.getElementById("borang-login-murid");
+            const borangGuru = document.getElementById("borang-login-guru");
+
+            if (tab === 'murid') {
+                btnMurid.className = "py-2.5 rounded-xl text-xs font-bold transition duration-200 bg-white text-indigo-650 shadow-sm";
+                btnGuru.className = "py-2.5 rounded-xl text-xs font-bold transition duration-200 text-slate-600 hover:text-slate-800";
+                borangMurid.classList.remove("hidden");
+                borangGuru.classList.add("hidden");
+            } else {
+                btnGuru.className = "py-2.5 rounded-xl text-xs font-bold transition duration-200 bg-white text-indigo-650 shadow-sm";
+                btnMurid.className = "py-2.5 rounded-xl text-xs font-bold transition duration-200 text-slate-600 hover:text-slate-800";
+                borangGuru.classList.remove("hidden");
+                borangMurid.classList.add("hidden");
+            }
+        }
+
+        function prosesMasukMurid(e) {
+            e.preventDefault();
+            const namaTaip = document.getElementById("murid-nama-input").value.trim().toUpperCase().replace(/\s+/g, ' ');
+
+            if (!namaTaip) {
+                tunjukCustomAlert("Input Kosong", "Sila masukkan nama anda!", "danger");
+                return;
+            }
+
+            const namaSah = SENARAI_MURID_SAH.find(n => n.toUpperCase() === namaTaip);
+            if (!namaSah) {
+                tunjukCustomAlert("Ralat Kebenaran", "Ralat: Nama anda tiada dalam senarai rasmi Kelas 4M1. Sila pastikan ejaan adalah betul!", "danger");
+                return;
+            }
+
+            const dataPelajar = db.students.find(s => s.name === namaSah);
+            if (!dataPelajar) {
+                tunjukCustomAlert("Masalah Pangkalan Data", "Profil murid tidak dapat dikesan di dalam sistem.", "danger");
+                return;
+            }
+
+            if (!dataPelajar.activated) {
+                dataPelajar.activated = true;
+            }
+
+            sesiSeka.currentUser = dataPelajar;
+            sesiSeka.role = "murid";
+
+            localStorage.setItem(`${APP_ID}_sesi_user`, JSON.stringify(sesiSeka.currentUser));
+            localStorage.setItem(`${APP_ID}_sesi_role`, "murid");
+
+            simpanPangkalanKeStoran();
+            periksaSesiSediaAda();
+        }
+
+        function prosesMasukGuru(e) {
+            e.preventDefault();
+            const emel = document.getElementById("guru-emel").value.trim();
+            const katalaluan = document.getElementById("guru-katalaluan").value;
+
+            if (emel === "g-sk9324tmp01@moe-dl.edu.my" && katalaluan === "SMTM@2026") {
+                sesiSeka.currentUser = { name: "Cikgu Ainn", email: emel };
+                sesiSeka.role = "guru";
+
+                localStorage.setItem(`${APP_ID}_sesi_user`, JSON.stringify(sesiSeka.currentUser));
+                localStorage.setItem(`${APP_ID}_sesi_role`, "guru");
+
+                periksaSesiSediaAda();
+            } else {
+                tunjukCustomAlert("Akses Ditolak", "E-mel DELIMa Guru atau Kata Laluan adalah salah.", "danger");
+            }
+        }
+
+        function periksaSesiSediaAda() {
+            const storSesiUser = localStorage.getItem(`${APP_ID}_sesi_user`);
+            const storSesiRole = localStorage.getItem(`${APP_ID}_sesi_role`);
+
+            if (storSesiUser && storSesiRole) {
+                sesiSeka.currentUser = JSON.parse(storSesiUser);
+                sesiSeka.role = storSesiRole;
+
+                document.getElementById("halaman-log-masuk").classList.add("hidden");
+                document.getElementById("nav-user-info").classList.remove("hidden");
+                document.getElementById("nav-user-name").innerText = sesiSeka.currentUser.name;
+                document.getElementById("nav-user-role").innerText = sesiSeka.role === "guru" ? "Guru KSSM" : "Murid 4M1";
+
+                if (sesiSeka.role === "murid") {
+                    document.getElementById("nav-user-badge").classList.remove("hidden");
+                    const mSemasa = db.students.find(s => s.name === sesiSeka.currentUser.name);
+                    if (mSemasa) {
+                        document.getElementById("nav-points-val").innerText = mSemasa.points;
+                    }
+                    paparkanDashboardMurid();
+                } else {
+                    document.getElementById("nav-user-badge").classList.add("hidden");
+                    paparkanDashboardGuru();
+                }
+            } else {
+                paparHalamanUtama();
+            }
+        }
+
+        function paparHalamanUtama() {
+            document.getElementById("halaman-log-masuk").classList.remove("hidden");
+            document.getElementById("dashboard-murid").classList.add("hidden");
+            document.getElementById("dashboard-guru").classList.add("hidden");
+            document.getElementById("nav-user-info").classList.add("hidden");
+            document.getElementById("kotak-amaran-utama").classList.add("hidden");
+        }
+
+        function logKeluarSesi() {
+            localStorage.removeItem(`${APP_ID}_sesi_user`);
+            localStorage.removeItem(`${APP_ID}_sesi_role`);
+            sesiSeka.currentUser = null;
+            sesiSeka.role = "";
+            paparHalamanUtama();
+        }
+
+        function paparkanDashboardMurid() {
+            document.getElementById("dashboard-murid").classList.remove("hidden");
+            document.getElementById("dashboard-guru").classList.add("hidden");
+
+            const dataPelajar = db.students.find(s => s.name === sesiSeka.currentUser.name);
+            if (!dataPelajar) return;
+
+            document.getElementById("student-points").innerText = `${dataPelajar.points} Mata`;
+            document.getElementById("student-streak").innerText = `${dataPelajar.streak} Hari`;
+            document.getElementById("student-badges-count").innerText = `${dataPelajar.badges.length} Diperoleh`;
+
+            const tarikhHariIni = new Date().toLocaleDateString('ms-MY', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById("student-current-date").innerText = tarikhHariIni;
+
+            muatSoalanHarianMurid(dataPelajar);
+            binaKabinetLencanaMurid(dataPelajar);
+            pembinaanMiniPapanSkor();
+            pemeriksaanAmaranSistem(dataPelajar);
+        }
+
+        function muatSoalanHarianMurid(dataPelajar) {
+            if (db.questions.length === 0) {
+                document.getElementById("soalan-status-badge").classList.add("hidden");
+                document.getElementById("soalan-tajuk").innerText = "Tiada Soalan Diterbitkan";
+                document.getElementById("soalan-teks").innerText = "Cikgu belum menerbitkan sebarang tugasan lagi.";
+                document.getElementById("borang-jawapan-murid-kontena").classList.add("hidden");
+                return;
+            }
+
+            const soalanSemasa = db.questions[db.questions.length - 1];
+            document.getElementById("soalan-tajuk").innerText = soalanSemasa.title;
+            document.getElementById("soalan-topik-tag").innerText = soalanSemasa.topic;
+            document.getElementById("soalan-kesukaran-tag").innerText = soalanSemasa.difficulty;
+            document.getElementById("soalan-tarikh-tutup").innerText = soalanSemasa.dueDate;
+            document.getElementById("soalan-teks").innerText = soalanSemasa.text;
+
+            const tagKesukaran = document.getElementById("soalan-kesukaran-tag");
+            if (soalanSemasa.difficulty === "Mudah") {
+                tagKesukaran.className = "px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 text-emerald-650 border border-emerald-100";
+            } else if (soalanSemasa.difficulty === "Sederhana") {
+                tagKesukaran.className = "px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-50 text-amber-600 border border-amber-100";
+            } else {
+                tagKesukaran.className = "px-2.5 py-1 rounded-lg text-[10px] font-bold bg-rose-50 text-rose-600 border border-rose-100";
+            }
+
+            const imgWrapper = document.getElementById("wrapper-gambar-soalan");
+            if (soalanSemasa.attachment) {
+                document.getElementById("gambar-soalan-paparan").src = soalanSemasa.attachment;
+                imgWrapper.classList.remove("hidden");
+            } else {
+                imgWrapper.classList.add("hidden");
+            }
+
+            // Muat bilangan kesalahan murid bagi soalan semasa ini
+            if (!dataPelajar.mistakes) dataPelajar.mistakes = {};
+            const bilKesalahan = dataPelajar.mistakes[soalanSemasa.date] || 0;
+
+            const countLabel = document.getElementById("label-kesalahan-count");
+            const amaranUlang = document.getElementById("amaran-ulangan-wajib");
+            const statusBadge = document.getElementById("status-peluang-badge");
+
+            if (countLabel && amaranUlang && statusBadge) {
+                countLabel.innerText = `${bilKesalahan} / 5`;
+                if (bilKesalahan >= 6) {
+                    countLabel.className = "font-display font-bold text-xs text-red-600 animate-pulse";
+                    amaranUlang.classList.remove("hidden");
+                    statusBadge.className = "flex items-center justify-center p-3 rounded-xl bg-red-550 text-white border border-red-200 text-xs font-bold animate-bounce";
+                    statusBadge.innerHTML = `<i class="ph ph-warning-octagon mr-1.5 text-base"></i> Ulangan Wajib Diaktifkan`;
+                } else {
+                    countLabel.className = "font-display font-bold text-xs text-slate-800";
+                    amaranUlang.classList.add("hidden");
+                    statusBadge.className = "flex items-center justify-center p-3 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 text-xs font-bold";
+                    statusBadge.innerHTML = `<i class="ph ph-check-circle mr-1.5 text-base"></i> Peluang Masih Ada`;
+                }
+            }
+
+            const hantaranLalu = db.submissions.find(s => s.studentName === dataPelajar.name && s.questionDate === soalanSemasa.date);
+            const badgeStatus = document.getElementById("soalan-status-badge");
+
+            if (hantaranLalu) {
+                document.getElementById("borang-jawapan-murid-kontena").classList.add("hidden");
+                document.getElementById("skema-jawapan-kontena").classList.remove("hidden");
+                
+                // Isi kandungan skema rujukan guru
+                document.getElementById("skema-jawapan-akhir").innerText = soalanSemasa.refAnswer;
+                document.getElementById("skema-jalan-kerja").innerText = soalanSemasa.solution;
+
+                // Isi kandungan jawapan murid yang telah dihantar (Teks & Gambar)
+                document.getElementById("perbandingan-jawapan-murid-teks").innerText = hantaranLalu.studentText;
+                
+                const gambarPerbandingan = document.getElementById("perbandingan-jawapan-murid-gambar");
+                const gambarPerbandinganWrapper = document.getElementById("perbandingan-jawapan-murid-gambar-wrapper");
+                
+                if (hantaranLalu.attachment) {
+                    gambarPerbandingan.src = hantaranLalu.attachment;
+                    gambarPerbandinganWrapper.classList.remove("hidden");
+                } else {
+                    gambarPerbandingan.src = "";
+                    gambarPerbandinganWrapper.classList.add("hidden");
+                }
+
+                badgeStatus.innerText = hantaranLalu.status;
+                if (hantaranLalu.status === "Disemak") {
+                    badgeStatus.className = "absolute top-0 right-0 px-4 py-1.5 rounded-bl-xl text-[10px] font-bold bg-emerald-550 text-white shadow-sm";
+                } else {
+                    badgeStatus.className = "absolute top-0 right-0 px-4 py-1.5 rounded-bl-xl text-[10px] font-bold bg-indigo-500 text-white shadow-sm";
+                }
+            } else {
+                document.getElementById("borang-jawapan-murid-kontena").classList.remove("hidden");
+                document.getElementById("skema-jawapan-kontena").classList.add("hidden");
+                badgeStatus.innerText = "Belum Jawab";
+                badgeStatus.className = "absolute top-0 right-0 px-4 py-1.5 rounded-bl-xl text-[10px] font-bold bg-amber-400 text-amber-900 shadow-sm";
+            }
+        }
+
+        function prosesPratontonJawapan(input) {
+            if (input.files && input.files[0]) {
+                const fail = input.files[0];
+                if (fail.size > 2 * 1024 * 1024) {
+                    tunjukCustomAlert("Had Saiz Imej", "Saiz gambar terlalu besar! Had maksimum ialah 2MB.", "danger");
+                    input.value = "";
+                    return;
+                }
+
+                const pembaca = new FileReader();
+                pembaca.onload = function(e) {
+                    globalBorangGambarBase64 = e.target.result;
+                    document.getElementById("pratonton-gambar-jawapan").src = e.target.result;
+                    document.getElementById("pratonton-gambar-jawapan-wrapper").classList.remove("hidden");
+                    document.getElementById("nama-fail-terpilih").innerText = fail.name;
+                };
+                pembaca.readAsDataURL(fail);
+            }
+        }
+
+        function buangGambarJawapan() {
+            globalBorangGambarBase64 = "";
+            document.getElementById("murid-file-lampiran").value = "";
+            document.getElementById("pratonton-gambar-jawapan-wrapper").classList.add("hidden");
+            document.getElementById("nama-fail-terpilih").innerText = "Format disokong: PNG, JPG, GIF (Maksimum 2MB)";
+        }
+
+        function hantarJawapanMurid() {
+            const dataPelajar = db.students.find(s => s.name === sesiSeka.currentUser.name);
+            if (!dataPelajar) return;
+
+            const soalanSemasa = db.questions[db.questions.length - 1];
+            if (!soalanSemasa) return;
+
+            const teksJawapan = document.getElementById("murid-jawapan-teks").value.trim();
+            if (!teksJawapan) {
+                tunjukCustomAlert("Input Diperlukan", "Sila masukkan draf jawapan atau jalan pengiraan anda!", "danger");
+                return;
+            }
+
+            // Memeriksa ketepatan jawapan berbanding rujukan cikgu (case-insensitive & space-trimmed)
+            const isCorrect = teksJawapan.toLowerCase().replace(/\s+/g, '').includes(soalanSemasa.refAnswer.toLowerCase().replace(/\s+/g, ''));
+
+            if (!dataPelajar.mistakes) dataPelajar.mistakes = {};
+
+            if (!isCorrect) {
+                // Rekod kesalahan baharu
+                dataPelajar.mistakes[soalanSemasa.date] = (dataPelajar.mistakes[soalanSemasa.date] || 0) + 1;
+                const totalKesalahan = dataPelajar.mistakes[soalanSemasa.date];
+                simpanPangkalanKeStoran();
+                paparkanDashboardMurid();
+
+                if (totalKesalahan < 6) {
+                    const baki = 6 - totalKesalahan;
+                    tunjukCustomAlert(
+                        `Jawapan Kurang Tepat (Kesalahan ke-${totalKesalahan})`, 
+                        `Sila semak semula pengiraan anda. Anda mempunyai ${baki} kali baki percubaan sebelum denda ulangan wajib bermula!`, 
+                        "danger"
+                    );
+                } else {
+                    tunjukCustomAlert(
+                        "Denda Ulangan Wajib Diaktifkan!", 
+                        `Anda telah melakukan ${totalKesalahan} kali kesalahan bagi soalan ini! Anda kini dikehendaki untuk mengulangi dan mencuba soalan yang sama ini secara berturut-turut sehingga soalan seterusnya diterbitkan oleh guru.`, 
+                        "danger"
+                    );
+                }
+                return; // Menyekat daripada menamatkan soalan atau mendedahkan skema rujukan
+            }
+
+            // Jika jawapan murid adalah betul, teruskan penyerahan rasmi
+            let markahAsas = 10; // Penyerahan asas
+            if (globalBorangGambarBase64) {
+                markahAsas += 5; // Ganjaran gambar langkah kerja
+            }
+            markahAsas += 10; // Ganjaran jawapan tepat
+
+            const tarikhHariIni = new Date().toISOString().split('T')[0];
+            const masaHantar = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+
+            const hantaranBaru = {
+                id: Date.now(),
+                studentName: dataPelajar.name,
+                questionDate: soalanSemasa.date,
+                submitDate: tarikhHariIni,
+                submitTime: masaHantar,
+                studentText: teksJawapan,
+                attachment: globalBorangGambarBase64,
+                pointsAwarded: markahAsas,
+                status: "Sudah Dihantar"
+            };
+
+            db.submissions.push(hantaranBaru);
+
+            dataPelajar.points += markahAsas;
+            dataPelajar.streak += 1;
+            if (dataPelajar.streak > dataPelajar.highestStreak) {
+                dataPelajar.highestStreak = dataPelajar.streak;
+            }
+
+            // Penganugerahan lencana pencapaian
+            if (dataPelajar.streak === 3) {
+                dataPelajar.points += 10;
+                bukaLencanaMurid(dataPelajar, "3-Day Streak");
+            } else if (dataPelajar.streak === 7) {
+                dataPelajar.points += 30;
+                bukaLencanaMurid(dataPelajar, "Weekly Warrior");
+            }
+
+            bukaLencanaMurid(dataPelajar, "First Step");
+
+            const subLengkap = db.submissions.filter(s => s.studentName === dataPelajar.name);
+            const subTopik8 = subLengkap.filter(s => menterjemahTopikSilibus(s.questionDate) === "Topik 8").length;
+            const subTopik9 = subLengkap.filter(s => menterjemahTopikSilibus(s.questionDate) === "Topik 9").length;
+
+            if (subTopik8 >= 5) bukaLencanaMurid(dataPelajar, "Data Detective");
+            if (subTopik9 >= 5) bukaLencanaMurid(dataPelajar, "Probability Pro");
+            if (dataPelajar.points >= 200) bukaLencanaMurid(dataPelajar, "MathQuest Champion");
+
+            if (dataPelajar.warningsReceived > 0) {
+                tunjukCustomAlert("Status Dipulihkan!", "Syabas! Status aktif anda telah berjaya dipulihkan. Teruskan konsisten!", "success");
+                dataPelajar.warningsReceived = 0;
+            } else {
+                tunjukCustomAlert("Tahniah! Jawapan Betul", `Syabas! Anda berjaya menyelesaikan soalan dengan tepat dan memperoleh +${markahAsas} Mata!`, "success");
+            }
+
+            buangGambarJawapan();
+            document.getElementById("murid-jawapan-teks").value = "";
+            simpanPangkalanKeStoran();
+            paparkanDashboardMurid();
+        }
+
+        function menterjemahTopikSilibus(tarikhSoalan) {
+            const q = db.questions.find(s => s.date === tarikhSoalan);
+            return q ? q.topic : "";
+        }
+
+        function bukaLencanaMurid(pelajar, kodLencana) {
+            if (!pelajar.badges.includes(kodLencana)) {
+                pelajar.badges.push(kodLencana);
+                
+                document.getElementById("lencana-title").innerText = REKOD_LENCANA[kodLencana].title;
+                document.getElementById("lencana-desc").innerText = REKOD_LENCANA[kodLencana].desc;
+                document.getElementById("modal-lencana").classList.remove("hidden");
+            }
+        }
+
+        function tutupModalLencana() {
+            document.getElementById("modal-lencana").classList.add("hidden");
+        }
+
+        function binaKabinetLencanaMurid(dataPelajar) {
+            const kontena = document.getElementById("student-badges-container");
+            kontena.innerHTML = "";
+
+            Object.keys(REKOD_LENCANA).forEach(kunci => {
+                const info = REKOD_LENCANA[kunci];
+                const miliki = dataPelajar.badges.includes(kunci);
+
+                kontena.innerHTML += `
+                    <div class="p-3 rounded-xl border ${miliki ? 'bg-indigo-50 border-indigo-200 text-slate-800' : 'bg-slate-50/50 border-slate-200 text-slate-400'} text-center flex flex-col justify-between items-center h-28 shadow-sm">
+                        <i class="ph ${miliki ? 'ph-crown text-amber-500' : 'ph-lock text-slate-300'} text-2xl"></i>
+                        <p class="text-[9px] font-bold uppercase tracking-wider mt-1.5 leading-tight">${info.title}</p>
+                        <p class="text-[7px] text-slate-450 leading-normal mt-1">${info.desc}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function pemeriksaanAmaranSistem(pelajar) {
+            const missedQuestions = hitungSoalanTerlepasConsecutive(pelajar.name);
+            const keySesiShown = `${APP_ID}_popup_amaran_ditunjukkan_${pelajar.name}`;
+            
+            if (missedQuestions >= 3) {
+                pelajar.warningsReceived = 1;
+                
+                const kotakAmaran = document.getElementById("kotak-amaran-utama");
+                kotakAmaran.classList.remove("hidden");
+                
+                kotakAmaran.classList.add("warning-blink-2s");
+                setTimeout(() => {
+                    kotakAmaran.classList.remove("warning-blink-2s");
+                }, 2000);
+                
+                if (!sessionStorage.getItem(keySesiShown)) {
+                    document.getElementById("modal-amaran-inaktiviti").classList.remove("hidden");
+                    sessionStorage.setItem(keySesiShown, "true");
+                }
+            } else {
+                pelajar.warningsReceived = 0;
+                document.getElementById("kotak-amaran-utama").classList.add("hidden");
+            }
+        }
+
+        function tutupModalAmaran() {
+            document.getElementById("modal-amaran-inaktiviti").classList.add("hidden");
+        }
+
+        function hitungSoalanTerlepasConsecutive(studentName) {
+            const sortedQuestions = [...db.questions].sort((a,b) => b.date.localeCompare(a.date));
+            let consecutiveMissed = 0;
+
+            for (let i = 0; i < sortedQuestions.length; i++) {
+                const q = sortedQuestions[i];
+                const adaHantar = db.submissions.some(s => s.studentName === studentName && s.questionDate === q.date);
+                if (!adaHantar) {
+                    consecutiveMissed++;
+                } else {
+                    break;
+                }
+            }
+            return consecutiveMissed;
+        }
+
+        function pembinaanMiniPapanSkor() {
+            const papan = document.getElementById("mini-papan-skor");
+            papan.innerHTML = "";
+
+            const senaraiSusun = [...db.students].sort((a, b) => b.points - a.points).slice(0, 10);
+
+            senaraiSusun.forEach((m, idx) => {
+                papan.innerHTML += `
+                    <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 text-[10px] shadow-sm">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-5 h-5 flex items-center justify-center rounded-full ${idx < 3 ? 'bg-amber-100 text-amber-750 font-bold' : 'bg-slate-100 text-slate-500'}">${idx+1}</span>
+                            <span class="font-bold text-slate-700 truncate max-w-[120px]">${m.name}</span>
+                        </div>
+                        <span class="font-extrabold text-indigo-650">${m.points} Mata</span>
+                    </div>
+                `;
+            });
+        }
+
+        async function tanyaAIMatematik() {
+            const inputEl = document.getElementById("ai-input-message");
+            const inputSembang = inputEl.value.trim();
+            if (!inputSembang) return;
+
+            tambahMesejKeKotakSembang("user", inputSembang);
+            inputEl.value = "";
+
+            const dataPelajar = db.students.find(s => s.name === sesiSeka.currentUser.name);
+            if (dataPelajar) {
+                dataPelajar.aiUsageCount += 1;
+                if (dataPelajar.aiUsageCount >= 5) {
+                    bukaLencanaMurid(dataPelajar, "AI Smart User");
+                }
+                document.getElementById("ai-usage-badge").innerText = `${dataPelajar.aiUsageCount} / 5 Sesi`;
+                simpanPangkalanKeStoran();
+            }
+
+            const typingId = tambahIndikatorMenyembungAI();
+
+            const soalanSemasa = db.questions[db.questions.length - 1];
+            const hantaranLalu = db.submissions.find(s => s.studentName === dataPelajar.name && s.questionDate === soalanSemasa?.date);
+            const statusHantar = hantaranLalu ? "SUDAH DIHANTAR" : "BELUM DIHANTAR";
+
+            const promptSistem = `Anda ialah pembimbing Matematik Tingkatan 4 KSSM. Fokus pada Topik 8: Sukatan Serakan Data Tak Terkumpul dan Topik 9: Kebarangkalian Peristiwa Bergabung.
+            Kondisi semasa pelajar:
+            - Status Tugasan: ${statusHantar}
+            - Soalan Semasa: "${soalanSemasa ? soalanSemasa.text : ''}"
+            - Jawapan Rujukan: "${soalanSemasa ? soalanSemasa.refAnswer : ''}"
+            - Langkah Kerja: "${soalanSemasa ? soalanSemasa.solution : ''}"
+
+            Aturan Pembimbing:
+            1. Jika status = "BELUM DIHANTAR", anda DILARANG SAMA SEKALI mendedahkan jawapan akhir atau jalan penyelesaian langkah-demi-langkah. Berikan petunjuk terarah, formula berkaitan, atau soalan panduan sahaja untuk membantu pelajar berfikir sendiri.
+            2. Jika status = "SUDAH DIHANTAR", anda boleh menyemak dan membetulkan jawapan murid secara terperinci menggunakan kaedah langkah-demi-langkah dengan bahasa yang mesra, membina dan mudah difahami.
+            Balas dalam Bahasa Melayu yang santun.`;
+
+            try {
+                const apiKey = ""; 
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: inputSembang }] }],
+                        systemInstruction: { parts: [{ text: promptSistem }] }
+                    })
+                });
+
+                const rawData = await response.json();
+                buangIndikatorMenyembungAI(typingId);
+
+                const hasilAI = rawData.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (hasilAI) {
+                    tambahMesejKeKotakSembang("ai", hasilAI);
+                } else {
+                    tambahMesejKeKotakSembang("ai", jalankanFallbackSimulasiAI(inputSembang, statusHantar, soalanSemasa));
+                }
+            } catch (err) {
+                console.error("Ralat Gemini API:", err);
+                buangIndikatorMenyembungAI(typingId);
+                tambahMesejKeKotakSembang("ai", jalankanFallbackSimulasiAI(inputSembang, statusHantar, soalanSemasa));
+            }
+        }
+
+        function jalankanFallbackSimulasiAI(soalanText, status, soalan) {
+            if (status === "BELUM DIHANTAR") {
+                if (soalanText.toLowerCase().includes("jawapan") || soalanText.toLowerCase().includes("bantu")) {
+                    return `Saya tidak boleh mendedahkan jawapan terus kepada anda sebelum anda mencuba. \n\nPetunjuk: Cuba semak formula atau konsep ${soalan ? soalan.topic : 'ini'}. Beritahu saya apa yang anda faham tentang soalan ini?`;
+                }
+                return "Mari kita cuba selesaikan bersama! Cuba berikan saya langkah pertama atau formula yang anda rasa perlu digunakan bagi masalah ini?";
+            } else {
+                return `Hebat! Anda telah menghantar jawapan. Berdasarkan skema jawapan rasmi:\n\nJawapan Akhir: ${soalan ? soalan.refAnswer : ''}\n\nJalan Kerja:\n${soalan ? soalan.solution : ''}`;
+            }
+        }
+
+        function tambahMesejKeKotakSembang(penghantar, teks) {
+            const box = document.getElementById("ai-chat-box");
+            const isUser = penghantar === "user";
+
+            box.innerHTML += `
+                <div class="flex items-start gap-2 ${isUser ? 'justify-end' : ''}">
+                    ${!isUser ? `
+                    <div class="w-5 h-5 rounded bg-indigo-50 text-indigo-500 flex items-center justify-center flex-shrink-0 mt-0.5 border border-indigo-100">
+                        <i class="ph ph-sparkle"></i>
+                    </div>` : ''}
+                    <div class="${isUser ? 'bg-indigo-500 text-white rounded-tr-none' : 'bg-white border border-slate-200 text-slate-650 rounded-tl-none'} p-2.5 rounded-xl max-w-[85%] whitespace-pre-line shadow-sm">
+                        ${teks}
+                    </div>
+                </div>
+            `;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function tambahIndikatorMenyembungAI() {
+            const box = document.getElementById("ai-chat-box");
+            const id = "typing-" + Date.now();
+            box.innerHTML += `
+                <div id="${id}" class="flex items-center gap-2">
+                    <div class="w-5 h-5 rounded bg-indigo-50 text-indigo-550 flex items-center justify-center flex-shrink-0 border border-indigo-100">
+                        <i class="ph ph-sparkle animate-spin"></i>
+                    </div>
+                    <div class="text-slate-450 italic text-[10px]">AI sedang menganalisis...</div>
+                </div>
+            `;
+            box.scrollTop = box.scrollHeight;
+            return id;
+        }
+
+        function buangIndikatorMenyembungAI(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // ======================= PENGURUSAN GURU =======================
+        function paparkanDashboardGuru() {
+            document.getElementById("dashboard-murid").classList.add("hidden");
+            document.getElementById("dashboard-guru").classList.remove("hidden");
+
+            const totalRegistered = db.students.length;
+            const formatTarikhHariIni = new Date().toISOString().split('T')[0];
+            const answeredToday = db.submissions.filter(s => s.submitDate === formatTarikhHariIni).length;
+            const unansweredToday = totalRegistered - answeredToday;
+
+            let warningCount = 0;
+            db.students.forEach(s => {
+                if (hitungSoalanTerlepasConsecutive(s.name) >= 3) {
+                    s.warningsReceived = 1;
+                    warningCount++;
+                } else {
+                    s.warningsReceived = 0;
+                }
+            });
+
+            const totalScore = db.students.reduce((sum, s) => sum + s.points, 0);
+            const avgScore = totalRegistered > 0 ? (totalScore / totalRegistered).toFixed(1) : 0;
+
+            document.getElementById("total-students-count").innerText = `${totalRegistered} Orang`;
+            document.getElementById("guru-answered-count").innerText = answeredToday;
+            document.getElementById("guru-unanswered-count").innerText = unansweredToday;
+            document.getElementById("guru-warning-count").innerText = warningCount;
+            document.getElementById("guru-average-score").innerText = `${avgScore} Mata`;
+
+            membinaSenaraiJadualMuridGuru();
+            membinaSenaraiSoalanDiterbitkanGuru();
+            penjanaMetrikKajianTindakan();
+        }
+
+        function tukarTabGuru(tab) {
+            const tabList = ["murid-list", "soalan-management", "kajian-tindakan"];
+            tabList.forEach(t => {
+                document.getElementById(`sub-panel-${t}`).classList.add("hidden");
+                document.getElementById(`tab-guru-${t}`).className = "px-5 py-3 text-xs font-bold text-slate-500 hover:text-slate-800 transition border-b-2 border-transparent";
+            });
+
+            document.getElementById(`sub-panel-${tab}`).classList.remove("hidden");
+            document.getElementById(`tab-guru-${tab}`).className = "px-5 py-3 text-xs font-bold border-b-2 border-indigo-500 text-slate-800 transition";
+        }
+
+        function membinaSenaraiJadualMuridGuru() {
+            const body = document.getElementById("guru-jadual-murid-badan");
+            body.innerHTML = "";
+
+            const filterStatus = document.getElementById("guru-penapis-status").value;
+            const carianNama = document.getElementById("guru-carian-nama").value.trim().toUpperCase();
+
+            let senaraiPenapis = [...db.students];
+
+            if (carianNama) {
+                senaraiPenapis = senaraiPenapis.filter(s => s.name.includes(carianNama));
+            }
+
+            if (filterStatus === "aktif") {
+                senaraiPenapis = senaraiPenapis.filter(s => s.activated);
+            } else if (filterStatus === "belum-daftar") {
+                senaraiPenapis = senaraiPenapis.filter(s => !s.activated);
+            } else if (filterStatus === "amaran") {
+                senaraiPenapis = senaraiPenapis.filter(s => hitungSoalanTerlepasConsecutive(s.name) >= 3);
+            }
+
+            senaraiPenapis.forEach((m, idx) => {
+                const subMurid = db.submissions.filter(s => s.studentName === m.name);
+                const hantaranAkhir = subMurid[subMurid.length - 1];
+
+                let statusBadgeHTML = "";
+                let tindakanHTML = "";
+                const isInactive = hitungSoalanTerlepasConsecutive(m.name) >= 3;
+
+                if (!m.activated) {
+                    statusBadgeHTML = `<span class="px-2 py-0.5 rounded text-[9px] bg-slate-100 text-slate-500 border border-slate-200">Belum Daftar</span>`;
+                    tindakanHTML = `<span class="text-slate-400 italic text-[10px]">Menunggu pendaftaran</span>`;
+                } else {
+                    statusBadgeHTML = `<span class="px-2 py-0.5 rounded text-[9px] bg-emerald-50 text-emerald-600 border border-emerald-100 font-bold">Aktif</span>`;
+                    if (hantaranAkhir) {
+                        if (hantaranAkhir.status === "Sudah Dihantar") {
+                            tindakanHTML = `<button onclick="bukaModalSemakan(${hantaranAkhir.id})" class="px-2.5 py-1 bg-indigo-500 hover:bg-indigo-600 text-white rounded text-[9px] font-bold shadow-sm">Semak Jawapan</button>`;
+                        } else {
+                            tindakanHTML = `<button onclick="bukaModalSemakan(${hantaranAkhir.id})" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-650 rounded text-[9px] font-bold border border-slate-200">Tengok Rekod</button>`;
+                        }
+                    } else {
+                        tindakanHTML = `<span class="text-slate-400 italic text-[10px]">Tiada Hantaran</span>`;
+                    }
+                }
+
+                body.innerHTML += `
+                    <tr class="hover:bg-slate-50/50 transition">
+                        <td class="p-4 text-slate-400 font-medium">${idx + 1}</td>
+                        <td class="p-4 font-bold text-slate-800">${m.name}</td>
+                        <td class="p-4 text-slate-500 font-mono text-[10px]">${m.activated ? m.email : '-'}</td>
+                        <td class="p-4 text-center">${statusBadgeHTML}</td>
+                        <td class="p-4 text-center font-bold text-slate-800">${m.points}</td>
+                        <td class="p-4 text-center text-slate-600">${m.streak} Hari</td>
+                        <td class="p-4 text-center">
+                            ${isInactive ? `<span class="px-2 py-0.5 rounded text-[8px] bg-rose-50 text-rose-600 border border-rose-200 font-bold uppercase tracking-wider animate-pulse">AMARAN</span>` : `<span class="text-slate-300">-</span>`}
+                        </td>
+                        <td class="p-4">${tindakanHTML}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function aplikasiPenapisGuru() {
+            membinaSenaraiJadualMuridGuru();
+        }
+
+        function prosesPratontonSoalanGuru(input) {
+            if (input.files && input.files[0]) {
+                const fail = input.files[0];
+                const pembaca = new FileReader();
+                pembaca.onload = function(e) {
+                    globalSoalanGuruGambarBase64 = e.target.result;
+                    document.getElementById("pratonton-soalan-guru").src = e.target.result;
+                    document.getElementById("pratonton-soalan-guru-wrapper").classList.remove("hidden");
+                };
+                pembaca.readAsDataURL(fail);
+            }
+        }
+
+        function buangGambarSoalanGuru() {
+            globalSoalanGuruGambarBase64 = "";
+            document.getElementById("guru-file-lampiran").value = "";
+            document.getElementById("pratonton-soalan-guru-wrapper").classList.add("hidden");
+        }
+
+        function simpanSoalanGuru() {
+            const tarikh = document.getElementById("soalan-input-tarikh").value;
+            const tajuk = document.getElementById("soalan-input-tajuk").value.trim();
+            const topik = document.getElementById("soalan-input-topik").value;
+            const kesukaran = document.getElementById("soalan-input-kesukaran").value;
+            const teks = document.getElementById("soalan-input-teks").value.trim();
+            const jawapan = document.getElementById("soalan-input-jawapan").value.trim();
+            const jalanKerja = document.getElementById("soalan-input-jalan-kerja").value.trim();
+
+            if (!tarikh || !tajuk || !teks || !jawapan || !jalanKerja) {
+                tunjukCustomAlert("Borang Tidak Lengkap", "Ralat: Maklumat borang draf soalan baharu tidak lengkap!", "danger");
+                return;
+            }
+
+            const sudahWujud = db.questions.some(q => q.date === tarikh);
+            if (sudahWujud) {
+                tunjukCustomAlert("Tarikh Bertindih", "Hanya satu soalan dibenarkan bagi setiap hari. Sila edit soalan sedia ada atau pilih tarikh lain.", "danger");
+                return;
+            }
+
+            const soalanBaru = {
+                date: tarikh,
+                title: tajuk,
+                topic: topik,
+                difficulty: kesukaran,
+                text: teks,
+                maxPoints: 25,
+                dueDate: tarikh,
+                refAnswer: jawapan,
+                solution: jalanKerja,
+                attachment: globalSoalanGuruGambarBase64
+            };
+
+            db.questions.push(soalanBaru);
+            simpanPangkalanKeStoran();
+            tunjukCustomAlert("Soalan Diterbitkan", "Soalan harian baharu telah selamat diterbitkan bagi rujukan murid.", "success");
+
+            document.getElementById("soalan-input-tajuk").value = "";
+            document.getElementById("soalan-input-teks").value = "";
+            document.getElementById("soalan-input-jawapan").value = "";
+            document.getElementById("soalan-input-jalan-kerja").value = "";
+            buangGambarSoalanGuru();
+
+            paparkanDashboardGuru();
+        }
+
+        function membinaSenaraiSoalanDiterbitkanGuru() {
+            const kontena = document.getElementById("guru-senarai-soalan-kontena");
+            kontena.innerHTML = "";
+
+            if (db.questions.length === 0) {
+                kontena.innerHTML = `<p class="text-xs text-slate-400 italic">Tiada soalan diterbitkan lagi.</p>`;
+                return;
+            }
+
+            const senaraiSusun = [...db.questions].reverse();
+
+            senaraiSusun.forEach(q => {
+                kontena.innerHTML += `
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl space-y-2 text-xs shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-100 font-bold text-[9px] mr-1">${q.topic}</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-650 font-bold text-[9px]">${q.difficulty}</span>
+                                <h5 class="font-extrabold text-slate-800 text-xs mt-1.5">${q.title}</h5>
+                                <p class="text-[9px] text-slate-400 mt-0.5">Tarikh Terbitan: ${q.date}</p>
+                            </div>
+                            <button onclick="padamSoalanKonfirmasi('${q.date}')" class="text-rose-500 hover:text-rose-600 p-1.5 hover:bg-rose-50 rounded transition">
+                                <i class="ph ph-trash text-base"></i>
+                            </button>
+                        </div>
+                        <p class="text-slate-650 italic line-clamp-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 mt-1">${q.text}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function padamSoalanKonfirmasi(tarikh) {
+            tunjukCustomConfirm(
+                "Padam Soalan?",
+                `Adakah anda pasti mahu memadamkan soalan tugasan tarikh ${tarikh}? Semua sejarah hantaran berkaitan tarikh ini juga akan dipadam.`,
+                function() {
+                    db.questions = db.questions.filter(q => q.date !== tarikh);
+                    db.submissions = db.submissions.filter(s => s.questionDate !== tarikh);
+                    simpanPangkalanKeStoran();
+                    tunjukCustomAlert("Berjaya Dipadam", "Soalan tersebut telah dipadamkan.", "success");
+                    paparkanDashboardGuru();
+                }
+            );
+        }
+
+        async function janaSoalanMatematikDenganGemini() {
+            const topik = document.getElementById("soalan-input-topik").value;
+            const kesukaran = document.getElementById("soalan-input-kesukaran").value;
+
+            const promptJana = `Sila jana satu soalan Matematik Tingkatan 4 KSSM bagi ${topik} dengan tahap kesukaran ${kesukaran} untuk kegunaan kuiz harian.
+            Berikan jawapan dalam struktur JSON yang mempunyai harta (*properties*) berikut:
+            - title: Tajuk soalan yang menarik
+            - text: Kenyataan / soalan matematik lengkap
+            - refAnswer: Jawapan rujukan muktamad (pendek)
+            - solution: Jalan penyelesaian lengkap langkah demi langkah`;
+
+            try {
+                const apiKey = "";
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptJana }] }],
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+
+                const raw = await response.json();
+                const outputJson = JSON.parse(raw.candidates?.[0]?.content?.parts?.[0]?.text);
+
+                if (outputJson) {
+                    document.getElementById("soalan-input-tajuk").value = outputJson.title;
+                    document.getElementById("soalan-input-teks").value = outputJson.text;
+                    document.getElementById("soalan-input-jawapan").value = outputJson.refAnswer;
+                    document.getElementById("soalan-input-jalan-kerja").value = outputJson.solution;
+                    tunjukCustomAlert("AI Berjaya Menjana!", "Sila semak borang draf sebelum menerbitkannya.", "success");
+                }
+            } catch (err) {
+                console.error("Ralat penjanaan soalan AI:", err);
+                tunjukCustomAlert("Gangguan Sambungan AI", "Fungsi penjanaan AI menghadapi gangguan sambungan. Sila isi secara manual.", "danger");
+            }
+        }
+
+        function bukaModalSemakan(submissionId) {
+            const hantaran = db.submissions.find(s => s.id === submissionId);
+            if (!hantaran) return;
+
+            ID_SEMAKAN_PILIHAN = submissionId;
+
+            document.getElementById("semakan-nama-pelajar").innerText = hantaran.studentName;
+            document.getElementById("semakan-tarikh-tugasan").innerText = hantaran.questionDate;
+            document.getElementById("semakan-jawapan-teks").innerText = hantaran.studentText;
+
+            const imgEl = document.getElementById("semakan-lampiran-imej");
+            const imgWrapper = document.getElementById("semakan-lampiran-wrapper");
+            if (hantaran.attachment) {
+                imgEl.src = hantaran.attachment;
+                imgWrapper.classList.remove("hidden");
+            } else {
+                imgWrapper.classList.add("hidden");
+            }
+
+            document.getElementById("skor-input-ketepatan").value = 10;
+            document.getElementById("skor-input-langkah").value = hantaran.attachment ? 5 : 0;
+            document.getElementById("skor-input-status").value = hantaran.status;
+
+            document.getElementById("modal-semak-guru").classList.remove("hidden");
+        }
+
+        function tutupModalSemakan() {
+            document.getElementById("modal-semak-guru").classList.add("hidden");
+            ID_SEMAKAN_PILIHAN = null;
+        }
+
+        function simpanKeputusanSemakan() {
+            if (!ID_SEMAKAN_PILIHAN) return;
+
+            const hantaran = db.submissions.find(s => s.id === ID_SEMAKAN_PILIHAN);
+            if (!hantaran) return;
+
+            const mataKetepatan = parseInt(document.getElementById("skor-input-ketepatan").value) || 0;
+            const mataLangkah = parseInt(document.getElementById("skor-input-langkah").value) || 0;
+            const statusBaru = document.getElementById("skor-input-status").value;
+
+            const dataPelajar = db.students.find(s => s.name === hantaran.studentName);
+
+            if (dataPelajar) {
+                const bezaMata = (mataKetepatan + mataLangkah) - hantaran.pointsAwarded;
+                dataPelajar.points += bezaMata;
+                
+                hantaran.pointsAwarded = mataKetepatan + mataLangkah;
+                hantaran.status = statusBaru;
+
+                if (statusBaru === "Sudah Dihantar") {
+                    db.submissions = db.submissions.filter(s => s.id !== ID_SEMAKAN_PILIHAN);
+                    tunjukCustomAlert("Tugasan Dibuka Semula", "Tugasan murid dibuka semula untuk hantaran baharu.", "success");
+                } else {
+                    tunjukCustomAlert("Penilaian Disimpan", "Markah dan status tugasan murid berjaya dikemas kini.", "success");
+                }
+            }
+
+            simpanPangkalanKeStoran();
+            tutupModalSemakan();
+            paparkanDashboardGuru();
+        }
+
+        function penjanaMetrikKajianTindakan() {
+            const totalStudents = db.students.length;
+            if (totalStudents === 0) return;
+
+            const fasaPra = 12.5; 
+            document.getElementById("kajian-penyiapan-pra").innerText = `${fasaPra}%`;
+
+            const totalActive = db.students.filter(s => s.activated).length;
+            const fasaPasca = parseFloat(((totalActive / totalStudents) * 100).toFixed(1));
+            document.getElementById("kajian-penyiapan-pasca").innerText = `${fasaPasca}%`;
+
+            const peningkatan = parseFloat((fasaPasca - fasaPra).toFixed(1));
+            document.getElementById("kajian-peningkatan").innerText = `${peningkatan >= 0 ? '+' : ''}${peningkatan}%`;
+
+            const totalStreak = db.students.reduce((sum, s) => sum + s.streak, 0);
+            const avgStreak = (totalStreak / totalStudents).toFixed(1);
+            document.getElementById("kajian-purata-streak").innerText = `${avgStreak} Hari`;
+
+            const totalWarnings = db.students.reduce((sum, s) => sum + s.warningsReceived, 0);
+            const avgWarnings = (totalWarnings / totalStudents).toFixed(1);
+            document.getElementById("kajian-purata-amaran").innerText = `${avgWarnings} Hari`;
+
+            const countDisemak = db.submissions.filter(s => s.status === "Disemak").length;
+            const countTotal = db.submissions.length;
+            const accuracyFirst = countTotal > 0 ? ((countDisemak / countTotal) * 100).toFixed(1) : "0.0";
+            document.getElementById("kajian-ketepatan-pertama").innerText = `${accuracyFirst}%`;
+        }
+
+        function eksportKajianTindakanCSV() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Bil,Nama Pelajar,Emel DELIMa,Mata Terkumpul,Streak Semasa,Highest Streak,Hari Amaran Dicetuskan,Lencana Diperoleh\n";
+
+            db.students.forEach((s, idx) => {
+                const stringLencana = s.badges.join(" | ");
+                csvContent += `${idx+1},"${s.name}","${s.email}",${s.points},${s.streak},${s.highestStreak},${s.warningsReceived},"${stringLencana}"\n`;
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Kajian_Tindakan_AI_MathQuest_4M1.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
